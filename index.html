@@ -50,6 +50,11 @@
       background-color: #F8F9FA;
       box-shadow: 0 18px 36px -18px rgba(18, 20, 23, 0.22);
     }
+    .album-card.is-previewing {
+      border-color: #C84B31;
+      background-color: #F8F9FA;
+      box-shadow: 0 18px 36px -16px rgba(200, 75, 49, 0.24);
+    }
     .cover-wrap img {
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -59,6 +64,27 @@
     .modal-backdrop {
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
+    }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      display: inline-block;
+      width: 2.5px;
+      height: 11px;
+      border-radius: 9999px;
+      background-color: currentColor;
+      transform-origin: bottom;
+      animation: eqBounce 0.75s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) {
+      animation-delay: 0.18s;
+      animation-duration: 0.62s;
+    }
+    .eq-bar:nth-child(3) {
+      animation-delay: 0.34s;
+      animation-duration: 0.84s;
     }
   </style>
 </head>
@@ -136,6 +162,10 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
+                <button id="heroPreviewBtn" type="button" class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs sm:text-sm font-medium text-card hover:bg-ink transition">
+                  <i data-lucide="volume-2" class="h-4 w-4"></i>
+                  Preview 30s Clip
+                </button>
                 <a href="https://music.apple.com/us/artist/aaron-summerfield/1470816887" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs sm:text-sm font-medium text-card hover:bg-accent transition">
                   <i data-lucide="music" class="h-4 w-4"></i>
                   Apple Music
@@ -164,7 +194,7 @@
                   <span id="carouselStatusDot" class="h-1.5 w-1.5 rounded-full bg-accent animate-pulse"></span>
                   <span id="carouselStatusText">Catalog Reel &middot; 1/7</span>
                 </span>
-                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Hover to pause</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Hover to pause &amp; hear</span>
               </div>
 
               <button id="heroArtworkBtn" type="button" class="group relative mx-auto block w-full max-w-[240px] sm:max-w-[260px] overflow-hidden rounded-2xl border border-line bg-canvas text-left focus:outline-none focus:ring-2 focus:ring-ink">
@@ -203,11 +233,12 @@
         <div>
           <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Discography</p>
           <h2 class="mt-1 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-ink">Catalog Releases</h2>
+          <p class="mt-1.5 text-xs sm:text-sm text-muted">Hover or click any album to hear a fresh 30-second random snippet directly from the master archive.</p>
         </div>
 
-        <!-- Search + View Toggle -->
+        <!-- Search + Hover Audio Toggle + View Toggle -->
         <div class="flex flex-wrap items-center gap-3">
-          <div class="relative flex-1 sm:flex-none sm:w-72">
+          <div class="relative flex-1 sm:flex-none sm:w-64">
             <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"></i>
             <input
               id="catalogSearch"
@@ -219,6 +250,11 @@
               <i data-lucide="x" class="h-3.5 w-3.5"></i>
             </button>
           </div>
+
+          <button id="hoverAudioToggleBtn" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-2 text-xs font-medium text-ink hover:border-ink transition">
+            <span id="hoverAudioDot" class="h-2 w-2 rounded-full bg-accent"></span>
+            <span id="hoverAudioLabel">Hover Preview: On</span>
+          </button>
 
           <div class="inline-flex items-center rounded-full border border-line bg-card p-1" role="group" aria-label="Catalog layout view">
             <button id="viewGridBtn" type="button" aria-label="Grid view" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-card transition">
@@ -297,8 +333,6 @@
               <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">Artist-Led Recordings from Denver, Colorado</h2>
               <p class="text-sm sm:text-base text-muted leading-relaxed">
                 <strong class="text-ink font-semibold">The Groveyard</strong> is an independent music imprint dedicated to releasing new music by local independent artists.
-              </p>
-              <p class="text-sm sm:text-base text-muted leading-relaxed">
               </p>
             </div>
 
@@ -391,6 +425,48 @@
     </div>
   </div>
 
+  <!-- Floating Audio Snippet Preview Player -->
+  <aside id="audioPreviewBar" class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:w-[360px] z-40 rounded-2xl border border-line bg-ink/95 text-card shadow-2xl backdrop-blur-md p-3.5 transition-all duration-300" aria-live="polite">
+    <div class="flex items-center gap-3">
+      <div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/10">
+        <img id="playerCoverImg" src="" alt="" class="h-full w-full object-cover" />
+        <span id="playerEqOverlay" class="hidden absolute inset-0 flex items-center justify-center gap-0.5 bg-ink/55 text-accent">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <p id="playerStatusBadge" class="font-mono text-[10px] uppercase tracking-wider text-accent truncate">30s Random Clip</p>
+          <span id="playerTimeWindow" class="font-mono text-[10px] text-card/70 shrink-0">0:00 — 0:30</span>
+        </div>
+        <p id="playerTrackTitle" class="text-xs sm:text-sm font-semibold text-card truncate">Track Title</p>
+        <p id="playerReleaseMeta" class="text-[11px] text-card/70 truncate">Album &middot; Artist</p>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="playerNewClipBtn" type="button" title="Play a different 30s snippet" aria-label="Play a different 30-second snippet" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-card hover:bg-accent transition">
+          <i data-lucide="shuffle" class="h-3.5 w-3.5"></i>
+        </button>
+        <button id="playerMuteBtn" type="button" title="Mute / Unmute" aria-label="Toggle mute" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-card hover:bg-white/20 transition">
+          <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+        </button>
+        <button id="playerStopBtn" type="button" title="Stop preview" aria-label="Stop audio preview" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-card hover:bg-white/20 transition">
+          <i data-lucide="square" class="h-3 w-3"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-2.5 flex items-center gap-2.5">
+      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
+        <div id="playerProgressFill" class="h-full w-0 rounded-full bg-accent transition-[width] duration-100"></div>
+      </div>
+      <span id="playerElapsedText" class="font-mono text-[10px] text-card/75 w-11 text-right shrink-0">0:00/30s</span>
+    </div>
+  </aside>
+
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300">
     <div class="flex items-center gap-2.5 rounded-full bg-ink px-4 py-2.5 text-xs sm:text-sm font-medium text-card shadow-xl">
@@ -401,9 +477,12 @@
 
   <script>
     // =========================================================================
-    // THE GROVEYARD — RELEASE & ARTIST CATALOG
-    // Asset filenames match the attached files for direct GitHub Pages upload.
+    // THE GROVEYARD — RELEASE & ARTIST CATALOG + GOOGLE DRIVE AUDIO ARCHIVE
+    // Cover filenames match local assets for direct GitHub Pages upload.
+    // Preview audio streams directly from the shared "Groveyard songs" Drive folder.
     // =========================================================================
+    const DRIVE_FOLDER_ID = '12cYf1oNp0V7mw0mHKPAwQKwbOr2wF2G2';
+
     const RELEASES = [
       {
         id: 'summer-circle',
@@ -417,6 +496,11 @@
         imprint: '℗ 2026 The Groveyard',
         genre: 'Modern Jazz',
         cover: "Summer Circle cover design 8 (1).jpg",
+        preview: {
+          trackTitle: 'Seance Summer',
+          driveId: '1x7-rJgEzcF7D6J7wCJkrEglZ2oM0432o',
+          fallbackDuration: 330
+        },
         description: 'Recorded in an intimate setting that prioritizes natural resonance, Summer Circle balances improvisational depth with melodic accessibility as a meditation on cyclical time.',
         credits: [
           'Aaron Summerfield — Guitar / Composition',
@@ -452,6 +536,11 @@
         imprint: '℗ 2026 The Groveyard',
         genre: 'Jazz',
         cover: "Peaks and Playgrounds (1).webp",
+        preview: {
+          trackTitle: "What's in the Trunk",
+          driveId: '1rSkf0HEUUswMdBBmf2CdsvgcfWO0J7MI',
+          fallbackDuration: 240
+        },
         description: 'A four-track jazz EP by saxophonist and composer Tyler Farr released on The Groveyard featuring Aaron Summerfield, Wilson Luallen, and Alex Tripp.',
         credits: [
           'Tyler Farr — Saxophone / Composition',
@@ -483,6 +572,11 @@
         imprint: '℗ 2024 The Groveyard',
         genre: 'Jazz',
         cover: "nature's dance cover (1).webp",
+        preview: {
+          trackTitle: 'Two-Faced',
+          driveId: '1Bn7VzlYglJ2eN8XAPIUW-FDux23owHOS',
+          fallbackDuration: 272
+        },
         description: "Tyler Farr's seven-track full-length album on The Groveyard featuring Aaron Summerfield, Brendan O'Donoghue, and Alex Tripp.",
         credits: [
           'Tyler Farr — Saxophone / Composition',
@@ -517,6 +611,11 @@
         imprint: 'Single Release',
         genre: 'Jazz / Vocal',
         cover: "Screenshot 2026-12-15 101100.jpg",
+        preview: {
+          trackTitle: 'Candy',
+          driveId: '1oKOGt6f-cxJwoXLNE-k4YxQT5Ua8I9KQ',
+          fallbackDuration: 180
+        },
         description: 'Vibrant single release from Denver trumpeter, vocalist, and jazz artist Stacey Lee Novik, with guitar and production by Aaron Summerfield.',
         credits: [
           'Stacey Lee Novik — Vocals / Trumpet',
@@ -543,6 +642,11 @@
         imprint: 'Single Release',
         genre: 'Jazz / Holiday',
         cover: "Screenshot 2026-12-15 101034.jpg",
+        preview: {
+          trackTitle: "What Are You Doing New Year's Eve?",
+          driveId: '1PYDVj7LIcOavM0PQ-1J3CZAemYr9-3aW',
+          fallbackDuration: 240
+        },
         description: "Stacey Lee Novik's wintry jazz rendition of the New Year's Eve classic, with guitar and production by Aaron Summerfield.",
         credits: [
           'Stacey Lee Novik — Vocals / Trumpet',
@@ -569,6 +673,11 @@
         imprint: '℗ 2022 The Groveyard',
         genre: 'Jazz',
         cover: "Integrated Counterpoint alt 3.jpg",
+        preview: {
+          trackTitle: 'Integrated Counterpoint Three',
+          driveId: '1N_r_HSE0UXb27JB3f7YTE-_lVXcUzhFR',
+          fallbackDuration: 195
+        },
         description: 'A five-movement study in contrapuntal writing, electric guitar texture, and spatial improvisation.',
         credits: [
           'Aaron Summerfield — Guitar / Composition'
@@ -598,6 +707,11 @@
         imprint: '℗ 2022 The Groveyard',
         genre: 'Alternative / Blues / Folk',
         cover: "Baby Blues blue.jpg",
+        preview: {
+          trackTitle: 'Metro Blues',
+          driveId: '1Eh9GVBC-iVn_Dq8vmNZ_g_RQcfuziEXN',
+          fallbackDuration: 304
+        },
         description: 'Six-song album blending blues, folk, and alternative jazz sensibilities, including General Interest Meeting and Sacrificial Dance.',
         credits: [
           'Aaron Summerfield — Guitar / Composition'
@@ -682,6 +796,13 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatSeconds(sec) {
+      const safe = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
     function showToast(message) {
       const toast = document.getElementById('toast');
       const toastText = document.getElementById('toastText');
@@ -739,6 +860,562 @@
         return true;
       });
     }
+
+    // =========================================================================
+    // GOOGLE DRIVE 30-SECOND RANDOM SNIPPET AUDIO ENGINE
+    // Direct HTML5 <audio> streaming from Drive (no CORS WebAudio lock),
+    // guaranteed unique start windows, and smooth cosine fade-in / fade-out.
+    // =========================================================================
+    const audioEngine = (() => {
+      const CLIP_DURATION = 30;
+      const FADE_IN_SEC = 2.2;
+      const FADE_OUT_SEC = 2.5;
+      const EARLY_FADE_OUT_SEC = 0.85;
+      const HOVER_DEBOUNCE_MS = 180;
+      const HISTORY_KEY = 'groveyard_snippet_history_v1';
+
+      let activeAudio = null;
+      let activeReleaseId = null;
+      let activeStatus = 'idle'; // 'idle' | 'loading' | 'playing' | 'fading' | 'blocked' | 'error'
+      let isPinned = false;
+      let hoverEnabled = true;
+      let muted = false;
+      let targetVolume = 0.9;
+      let playToken = 0;
+      let rafId = null;
+      let hoverTimer = null;
+      let clipStartSec = 0;
+      let clipDurationSec = CLIP_DURATION;
+      let lastAutoplayToastAt = 0;
+      let snippetHistory = {};
+
+      // Restore per-session snippet history so clips stay fresh across reloads
+      try {
+        const raw = sessionStorage.getItem(HISTORY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') snippetHistory = parsed;
+        }
+      } catch (e) {
+        snippetHistory = {};
+      }
+
+      function saveHistory() {
+        try {
+          sessionStorage.setItem(HISTORY_KEY, JSON.stringify(snippetHistory));
+        } catch (e) {
+          // Ignore storage quota or sandbox restrictions
+        }
+      }
+
+      function secureRandom() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] / 4294967296;
+        }
+        return Math.random();
+      }
+
+      function cosineEase(t) {
+        const clamped = Math.max(0, Math.min(1, t));
+        return 0.5 - 0.5 * Math.cos(Math.PI * clamped);
+      }
+
+      function getDriveStreamUrls(driveId) {
+        return [
+          `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=download`,
+          `https://docs.google.com/uc?export=open&id=${encodeURIComponent(driveId)}`,
+          `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`
+        ];
+      }
+
+      // Guarantees a genuinely different snippet window every time for a release
+      function pickUniqueRandomStart(releaseId, totalDurationSec) {
+        const safeDur = Math.max(10, Number.isFinite(totalDurationSec) ? totalDurationSec : 180);
+        const clipDur = Math.min(CLIP_DURATION, safeDur);
+        const minStart = safeDur > clipDur + 14 ? 5 : 0;
+        const maxStart = Math.max(minStart, safeDur - clipDur - (safeDur > clipDur + 10 ? 3 : 0));
+        const span = maxStart - minStart;
+
+        if (span <= 1) {
+          return { startSec: minStart, clipDur };
+        }
+
+        const prev = Array.isArray(snippetHistory[releaseId]) ? snippetHistory[releaseId] : [];
+        const recent = prev.slice(-6);
+        const lastStart = recent.length > 0 ? recent[recent.length - 1] : null;
+        const minGap = Math.min(28, Math.max(8, span / 3.5));
+
+        let chosen = null;
+        for (let attempt = 0; attempt < 40; attempt++) {
+          const candidate = minStart + secureRandom() * span;
+          const farEnough = recent.every((t) => Math.abs(candidate - t) >= minGap);
+          if (farEnough) {
+            chosen = candidate;
+            break;
+          }
+        }
+
+        if (chosen === null) {
+          // Track has been heavily explored: maximize distance from recent clips and never repeat last
+          let bestCandidate = minStart + secureRandom() * span;
+          let bestScore = -1;
+          for (let attempt = 0; attempt < 40; attempt++) {
+            const candidate = minStart + secureRandom() * span;
+            if (lastStart !== null && Math.abs(candidate - lastStart) < Math.min(18, span * 0.35)) {
+              continue;
+            }
+            const recentWindow = recent.slice(-3);
+            const score = recentWindow.length
+              ? Math.min(...recentWindow.map((t) => Math.abs(candidate - t)))
+              : span;
+            if (score > bestScore) {
+              bestScore = score;
+              bestCandidate = candidate;
+            }
+          }
+          chosen = bestCandidate;
+        }
+
+        chosen = Math.round(chosen * 10) / 10;
+        const updated = [...prev, chosen].slice(-8);
+        snippetHistory[releaseId] = updated;
+        saveHistory();
+
+        return { startSec: chosen, clipDur };
+      }
+
+      function fadeOutAndDispose(audioEl, durationSec) {
+        if (!audioEl) return;
+        const startVol = audioEl.volume;
+        if (audioEl.paused || startVol <= 0.005 || durationSec <= 0.05) {
+          try {
+            audioEl.pause();
+            audioEl.removeAttribute('src');
+            audioEl.load();
+          } catch (e) {}
+          return;
+        }
+        const startTime = performance.now();
+        const durMs = durationSec * 1000;
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / durMs);
+          const eased = 1 - cosineEase(t);
+          try {
+            audioEl.volume = Math.max(0, Math.min(1, startVol * eased));
+          } catch (e) {}
+          if (t < 1 && !audioEl.paused) {
+            requestAnimationFrame(step);
+          } else {
+            try {
+              audioEl.pause();
+              audioEl.volume = 0;
+              audioEl.removeAttribute('src');
+              audioEl.load();
+            } catch (e) {}
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function cancelMonitorLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function syncUI() {
+        const bar = document.getElementById('audioPreviewBar');
+        const coverImg = document.getElementById('playerCoverImg');
+        const eqOverlay = document.getElementById('playerEqOverlay');
+        const statusBadge = document.getElementById('playerStatusBadge');
+        const timeWindow = document.getElementById('playerTimeWindow');
+        const trackTitle = document.getElementById('playerTrackTitle');
+        const releaseMeta = document.getElementById('playerReleaseMeta');
+        const progressFill = document.getElementById('playerProgressFill');
+        const elapsedText = document.getElementById('playerElapsedText');
+        const muteBtn = document.getElementById('playerMuteBtn');
+
+        const release = RELEASES.find((r) => r.id === activeReleaseId);
+
+        if (!release || activeStatus === 'idle') {
+          if (bar) bar.classList.add('hidden');
+        } else if (bar) {
+          bar.classList.remove('hidden');
+          if (coverImg) {
+            coverImg.src = resolveAssetSrc(release.cover);
+            coverImg.alt = `${release.title} cover`;
+          }
+          if (trackTitle) trackTitle.textContent = release.preview ? release.preview.trackTitle : release.title;
+          if (releaseMeta) releaseMeta.textContent = `${release.title} · ${release.artist}`;
+          if (eqOverlay) eqOverlay.classList.toggle('hidden', activeStatus !== 'playing');
+
+          if (statusBadge) {
+            if (activeStatus === 'loading') {
+              statusBadge.textContent = 'Loading from Google Drive...';
+            } else if (activeStatus === 'playing') {
+              statusBadge.textContent = isPinned ? 'Playing 30s Clip (Locked)' : 'Hover Preview · 30s Clip';
+            } else if (activeStatus === 'fading') {
+              statusBadge.textContent = 'Fading out...';
+            } else if (activeStatus === 'blocked') {
+              statusBadge.textContent = 'Click album to enable audio';
+            } else if (activeStatus === 'error') {
+              statusBadge.textContent = 'Drive stream unavailable';
+            }
+          }
+
+          if (timeWindow) {
+            if (activeStatus === 'playing' || activeStatus === 'fading') {
+              timeWindow.textContent = `${formatSeconds(clipStartSec)} — ${formatSeconds(clipStartSec + clipDurationSec)}`;
+            } else {
+              timeWindow.textContent = '30s Random';
+            }
+          }
+
+          if (activeStatus !== 'playing' && activeStatus !== 'fading') {
+            if (progressFill) progressFill.style.width = '0%';
+            if (elapsedText) elapsedText.textContent = '0:00/30s';
+          }
+        }
+
+        if (muteBtn) {
+          muteBtn.innerHTML = `<i data-lucide="${muted ? 'volume-x' : 'volume-2'}" class="h-3.5 w-3.5"></i>`;
+        }
+
+        // Sync active album card highlights and badges
+        document.querySelectorAll('[data-card-release-id]').forEach((cardEl) => {
+          const rid = cardEl.dataset.cardReleaseId;
+          const isThisActive = rid === activeReleaseId && (activeStatus === 'playing' || activeStatus === 'loading');
+          cardEl.classList.toggle('is-previewing', isThisActive);
+
+          const eqBadge = cardEl.querySelector('.card-eq-badge');
+          if (eqBadge) {
+            eqBadge.classList.toggle('hidden', !isThisActive);
+            eqBadge.classList.toggle('inline-flex', isThisActive);
+          }
+
+          const previewLabel = cardEl.querySelector('.card-preview-label');
+          if (previewLabel) {
+            if (rid === activeReleaseId && activeStatus === 'loading') {
+              previewLabel.textContent = 'Loading...';
+            } else if (rid === activeReleaseId && activeStatus === 'playing') {
+              previewLabel.textContent = 'New 30s Clip';
+            } else {
+              previewLabel.textContent = 'Preview 30s';
+            }
+          }
+        });
+
+        // Sync modal preview button if modal is open
+        const modalPreviewBtn = document.getElementById('modalPreviewBtn');
+        if (modalPreviewBtn && state.activeReleaseId) {
+          const isModalPlaying = state.activeReleaseId === activeReleaseId && activeStatus === 'playing';
+          const isModalLoading = state.activeReleaseId === activeReleaseId && activeStatus === 'loading';
+          modalPreviewBtn.innerHTML = isModalLoading
+            ? '<i data-lucide="loader-2" class="h-4 w-4 animate-spin"></i> Loading 30s Clip...'
+            : isModalPlaying
+              ? '<i data-lucide="shuffle" class="h-4 w-4"></i> Play Another 30s Clip'
+              : '<i data-lucide="volume-2" class="h-4 w-4"></i> Play Random 30s Clip';
+        }
+
+        // Sync hover toggle button
+        const hoverToggleBtn = document.getElementById('hoverAudioToggleBtn');
+        const hoverDot = document.getElementById('hoverAudioDot');
+        const hoverLabel = document.getElementById('hoverAudioLabel');
+        if (hoverToggleBtn && hoverDot && hoverLabel) {
+          hoverToggleBtn.setAttribute('aria-pressed', String(hoverEnabled));
+          hoverDot.className = `h-2 w-2 rounded-full ${hoverEnabled ? 'bg-accent' : 'bg-muted/50'}`;
+          hoverLabel.textContent = hoverEnabled ? 'Hover Preview: On' : 'Hover Preview: Off';
+        }
+
+        lucide.createIcons();
+      }
+
+      function startPlaybackMonitor(audioEl, token) {
+        cancelMonitorLoop();
+        const progressFill = document.getElementById('playerProgressFill');
+        const elapsedText = document.getElementById('playerElapsedText');
+
+        function tick() {
+          if (token !== playToken || audioEl !== activeAudio) return;
+          if (audioEl.paused || audioEl.ended) {
+            stop(false);
+            return;
+          }
+
+          const elapsed = Math.max(0, audioEl.currentTime - clipStartSec);
+          const effectiveVol = muted ? 0 : targetVolume;
+
+          if (elapsed >= clipDurationSec) {
+            try { audioEl.volume = 0; } catch (e) {}
+            stop(false);
+            return;
+          }
+
+          let gain = 1;
+          if (elapsed < FADE_IN_SEC) {
+            gain = cosineEase(elapsed / FADE_IN_SEC);
+          } else if (elapsed > clipDurationSec - FADE_OUT_SEC) {
+            const remaining = Math.max(0, clipDurationSec - elapsed);
+            gain = cosineEase(remaining / FADE_OUT_SEC);
+          }
+
+          try {
+            audioEl.volume = Math.max(0, Math.min(1, effectiveVol * gain));
+          } catch (e) {}
+
+          const pct = Math.min(100, (elapsed / clipDurationSec) * 100);
+          if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
+          if (elapsedText) elapsedText.textContent = `${formatSeconds(elapsed)}/${Math.round(clipDurationSec)}s`;
+
+          rafId = requestAnimationFrame(tick);
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function playRelease(releaseId, options = {}) {
+        const { trigger = 'click', forceNew = false } = options;
+        const release = RELEASES.find((r) => r.id === releaseId);
+        if (!release || !release.preview || !release.preview.driveId) return;
+
+        if (trigger === 'hover') {
+          if (!hoverEnabled) return;
+          if (activeReleaseId === releaseId && (activeStatus === 'playing' || activeStatus === 'loading')) {
+            return;
+          }
+          if (isPinned && activeStatus === 'playing') {
+            return;
+          }
+        }
+
+        if (trigger === 'click' && !forceNew && activeReleaseId === releaseId && activeStatus === 'playing') {
+          // Promote an active hover preview to pinned without jarring restart
+          isPinned = true;
+          syncUI();
+          return;
+        }
+
+        clearHoverTimer();
+        playToken += 1;
+        const myToken = playToken;
+
+        // Smoothly fade out any currently playing audio
+        if (activeAudio) {
+          const oldAudio = activeAudio;
+          activeAudio = null;
+          cancelMonitorLoop();
+          fadeOutAndDispose(oldAudio, EARLY_FADE_OUT_SEC);
+        }
+
+        activeReleaseId = releaseId;
+        activeStatus = 'loading';
+        isPinned = trigger === 'click';
+        syncUI();
+
+        const urls = getDriveStreamUrls(release.preview.driveId);
+        let urlIdx = 0;
+
+        function attemptLoad() {
+          if (myToken !== playToken) return;
+
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.volume = 0;
+          activeAudio = audio;
+
+          let seekStarted = false;
+          let playStarted = false;
+          let seekFallbackTimer = null;
+
+          function beginPlayAfterSeek() {
+            if (playStarted || myToken !== playToken || audio !== activeAudio) return;
+            playStarted = true;
+            if (seekFallbackTimer) {
+              clearTimeout(seekFallbackTimer);
+              seekFallbackTimer = null;
+            }
+            audio.volume = 0;
+            const playPromise = audio.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(() => {
+                if (myToken !== playToken || audio !== activeAudio) {
+                  fadeOutAndDispose(audio, 0.2);
+                  return;
+                }
+                activeStatus = 'playing';
+                syncUI();
+                startPlaybackMonitor(audio, myToken);
+              }).catch((err) => {
+                if (myToken !== playToken) return;
+                if (err && err.name === 'NotAllowedError') {
+                  activeAudio = null;
+                  activeStatus = 'blocked';
+                  syncUI();
+                  const now = Date.now();
+                  if (now - lastAutoplayToastAt > 5000) {
+                    lastAutoplayToastAt = now;
+                    showToast('Click any album once to unlock hover audio previews');
+                  }
+                } else {
+                  tryNextUrl();
+                }
+              });
+            } else {
+              activeStatus = 'playing';
+              syncUI();
+              startPlaybackMonitor(audio, myToken);
+            }
+          }
+
+          function tryNextUrl() {
+            if (myToken !== playToken) return;
+            if (seekFallbackTimer) {
+              clearTimeout(seekFallbackTimer);
+              seekFallbackTimer = null;
+            }
+            try {
+              audio.pause();
+              audio.removeAttribute('src');
+            } catch (e) {}
+            urlIdx += 1;
+            if (urlIdx < urls.length) {
+              attemptLoad();
+            } else {
+              activeAudio = null;
+              activeStatus = 'error';
+              syncUI();
+              showToast(`Could not load "${release.preview.trackTitle}" from Google Drive`);
+            }
+          }
+
+          audio.addEventListener('loadedmetadata', () => {
+            if (seekStarted || myToken !== playToken || audio !== activeAudio) return;
+            seekStarted = true;
+            const detectedDur = Number.isFinite(audio.duration) && audio.duration > 5
+              ? audio.duration
+              : release.preview.fallbackDuration;
+            const picked = pickUniqueRandomStart(release.id, detectedDur);
+            clipStartSec = picked.startSec;
+            clipDurationSec = picked.clipDur;
+
+            if (clipStartSec > 0.2) {
+              try {
+                audio.currentTime = clipStartSec;
+              } catch (e) {
+                beginPlayAfterSeek();
+                return;
+              }
+              seekFallbackTimer = setTimeout(beginPlayAfterSeek, 1200);
+            } else {
+              beginPlayAfterSeek();
+            }
+          }, { once: true });
+
+          audio.addEventListener('seeked', () => {
+            if (seekStarted) beginPlayAfterSeek();
+          }, { once: true });
+
+          audio.addEventListener('error', () => {
+            if (!playStarted) {
+              tryNextUrl();
+            }
+          });
+
+          audio.src = urls[urlIdx];
+          audio.load();
+        }
+
+        attemptLoad();
+      }
+
+      function clearHoverTimer() {
+        if (hoverTimer !== null) {
+          clearTimeout(hoverTimer);
+          hoverTimer = null;
+        }
+      }
+
+      function scheduleHoverPlay(releaseId, delayMs = HOVER_DEBOUNCE_MS) {
+        if (!hoverEnabled) return;
+        clearHoverTimer();
+        hoverTimer = setTimeout(() => {
+          hoverTimer = null;
+          playRelease(releaseId, { trigger: 'hover', forceNew: false });
+        }, delayMs);
+      }
+
+      function handleHoverLeave(releaseId) {
+        clearHoverTimer();
+        if (activeReleaseId === releaseId && !isPinned && (activeStatus === 'playing' || activeStatus === 'loading')) {
+          stop(true);
+        }
+      }
+
+      function stop(smooth = true) {
+        clearHoverTimer();
+        playToken += 1;
+        cancelMonitorLoop();
+        const oldAudio = activeAudio;
+        activeAudio = null;
+        isPinned = false;
+
+        if (oldAudio && smooth) {
+          activeStatus = 'fading';
+          syncUI();
+          fadeOutAndDispose(oldAudio, EARLY_FADE_OUT_SEC);
+          setTimeout(() => {
+            if (!activeAudio && activeStatus === 'fading') {
+              activeReleaseId = null;
+              activeStatus = 'idle';
+              syncUI();
+            }
+          }, Math.round(EARLY_FADE_OUT_SEC * 1000) + 60);
+        } else {
+          if (oldAudio) fadeOutAndDispose(oldAudio, 0);
+          activeReleaseId = null;
+          activeStatus = 'idle';
+          syncUI();
+        }
+      }
+
+      function toggleMute() {
+        muted = !muted;
+        if (activeAudio && activeStatus === 'playing') {
+          try {
+            activeAudio.volume = muted ? 0 : targetVolume;
+          } catch (e) {}
+        }
+        syncUI();
+      }
+
+      function toggleHoverEnabled() {
+        hoverEnabled = !hoverEnabled;
+        if (!hoverEnabled && !isPinned && (activeStatus === 'playing' || activeStatus === 'loading')) {
+          stop(true);
+        }
+        syncUI();
+        showToast(hoverEnabled ? 'Hover audio previews enabled' : 'Hover audio previews paused (click still plays)');
+      }
+
+      function playAnotherSnippet() {
+        if (!activeReleaseId) return;
+        playRelease(activeReleaseId, { trigger: 'click', forceNew: true });
+      }
+
+      return {
+        playRelease,
+        scheduleHoverPlay,
+        handleHoverLeave,
+        stop,
+        toggleMute,
+        toggleHoverEnabled,
+        playAnotherSnippet,
+        syncUI
+      };
+    })();
 
     // =========================================================================
     // RENDERERS
@@ -841,10 +1518,15 @@
       if (state.view === 'list') {
         grid.className = 'mt-5 flex flex-col divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card';
         grid.innerHTML = filtered.map((r) => `
-          <article id="release-card-${escapeHtml(r.id)}" class="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between hover:bg-cardhover transition">
+          <article id="release-card-${escapeHtml(r.id)}" data-card-release-id="${escapeHtml(r.id)}" class="release-audio-target flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between hover:bg-cardhover transition">
             <div class="flex items-center gap-4 min-w-0">
-              <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn shrink-0 overflow-hidden rounded-xl border border-line bg-canvas">
+              <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn relative shrink-0 overflow-hidden rounded-xl border border-line bg-canvas">
                 <img src="${escapeHtml(resolveAssetSrc(r.cover))}" alt="${escapeHtml(r.title)} cover" class="h-16 w-16 object-cover" />
+                <span class="card-eq-badge hidden absolute inset-0 items-center justify-center gap-0.5 bg-ink/55 text-accent">
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                  <span class="eq-bar"></span>
+                </span>
               </button>
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
@@ -864,6 +1546,10 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" data-preview-id="${escapeHtml(r.id)}" class="preview-clip-btn inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-card hover:bg-ink transition">
+                <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+                <span class="card-preview-label">Preview 30s</span>
+              </button>
               <a href="${escapeHtml(r.links.apple)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-card hover:bg-accent transition">
                 <i data-lucide="music" class="h-3.5 w-3.5"></i> Apple
               </a>
@@ -891,7 +1577,7 @@
             : '';
 
           return `
-            <article id="release-card-${escapeHtml(r.id)}" class="album-card flex flex-col overflow-hidden rounded-3xl border border-line bg-card p-3.5">
+            <article id="release-card-${escapeHtml(r.id)}" data-card-release-id="${escapeHtml(r.id)}" class="album-card release-audio-target flex flex-col overflow-hidden rounded-3xl border border-line bg-card p-3.5">
               <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn cover-wrap relative block w-full overflow-hidden rounded-2xl bg-canvas text-left focus:outline-none">
                 <img
                   src="${escapeHtml(resolveAssetSrc(r.cover))}"
@@ -903,6 +1589,14 @@
                   <span class="rounded-full bg-card/90 backdrop-blur-sm px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink shadow-sm">${escapeHtml(r.catalogNo)}</span>
                   <span class="rounded-full bg-ink/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-card">${escapeHtml(r.format)}</span>
                 </div>
+                <span class="card-eq-badge hidden absolute bottom-3 left-3 items-center gap-1.5 rounded-full bg-ink/90 backdrop-blur-sm px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-card shadow-sm">
+                  <span class="inline-flex items-end gap-0.5 text-accent">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                  </span>
+                  Previewing
+                </span>
                 <span class="absolute bottom-3 right-3 rounded-full bg-card/90 backdrop-blur-sm px-2.5 py-0.5 font-mono text-[11px] text-ink shadow-sm">${escapeHtml(r.year)}</span>
               </button>
 
@@ -927,10 +1621,16 @@
                       <i data-lucide="radio" class="h-3.5 w-3.5"></i> Spotify
                     </a>
                   </div>
-                  <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium text-muted hover:bg-canvas hover:text-ink transition">
-                    <i data-lucide="list-music" class="h-3.5 w-3.5"></i>
-                    Tracklist &amp; Credits
-                  </button>
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" data-preview-id="${escapeHtml(r.id)}" class="preview-clip-btn flex w-full items-center justify-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 py-1.5 text-xs font-medium text-accent hover:bg-accent hover:text-card transition">
+                      <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+                      <span class="card-preview-label">Preview 30s</span>
+                    </button>
+                    <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium text-muted hover:bg-canvas hover:text-ink transition">
+                      <i data-lucide="list-music" class="h-3.5 w-3.5"></i>
+                      Tracklist
+                    </button>
+                  </div>
                 </div>
               </div>
             </article>
@@ -938,13 +1638,33 @@
         }).join('');
       }
 
-      grid.querySelectorAll('.open-release-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          openReleaseModal(btn.dataset.releaseId);
+      // Attach hover & click listeners to every release card/row
+      grid.querySelectorAll('.release-audio-target').forEach((cardEl) => {
+        const rid = cardEl.dataset.cardReleaseId;
+        cardEl.addEventListener('mouseenter', () => {
+          audioEngine.scheduleHoverPlay(rid);
+        });
+        cardEl.addEventListener('mouseleave', () => {
+          audioEngine.handleHoverLeave(rid);
         });
       });
 
-      lucide.createIcons();
+      grid.querySelectorAll('.preview-clip-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          audioEngine.playRelease(btn.dataset.previewId, { trigger: 'click', forceNew: true });
+        });
+      });
+
+      grid.querySelectorAll('.open-release-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rid = btn.dataset.releaseId;
+          audioEngine.playRelease(rid, { trigger: 'click', forceNew: false });
+          openReleaseModal(rid);
+        });
+      });
+
+      audioEngine.syncUI();
     }
 
     function renderArtists() {
@@ -1045,6 +1765,9 @@
               class="aspect-square w-full rounded-2xl object-cover border border-line shadow-sm"
             />
             <div class="space-y-2">
+              <button id="modalPreviewBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-card hover:bg-ink transition">
+                <i data-lucide="volume-2" class="h-4 w-4"></i> Play Random 30s Clip
+              </button>
               <a href="${escapeHtml(release.links.apple)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-card hover:bg-accent transition">
                 <i data-lucide="music" class="h-4 w-4"></i> Stream on Apple Music
               </a>
@@ -1102,6 +1825,13 @@
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
 
+      const modalPreviewBtn = document.getElementById('modalPreviewBtn');
+      if (modalPreviewBtn) {
+        modalPreviewBtn.addEventListener('click', () => {
+          audioEngine.playRelease(release.id, { trigger: 'click', forceNew: true });
+        });
+      }
+
       const copyBtn = document.getElementById('modalCopyBtn');
       if (copyBtn) {
         copyBtn.addEventListener('click', () => {
@@ -1110,7 +1840,7 @@
         });
       }
 
-      lucide.createIcons();
+      audioEngine.syncUI();
     }
 
     function closeReleaseModal() {
@@ -1137,6 +1867,20 @@
 
       renderAll();
       renderArtists();
+
+      // Floating audio player controls
+      document.getElementById('playerNewClipBtn').addEventListener('click', () => {
+        audioEngine.playAnotherSnippet();
+      });
+      document.getElementById('playerMuteBtn').addEventListener('click', () => {
+        audioEngine.toggleMute();
+      });
+      document.getElementById('playerStopBtn').addEventListener('click', () => {
+        audioEngine.stop(true);
+      });
+      document.getElementById('hoverAudioToggleBtn').addEventListener('click', () => {
+        audioEngine.toggleHoverEnabled();
+      });
 
       // Mobile menu
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -1239,17 +1983,31 @@
 
       const carouselCard = document.getElementById('heroCarouselCard');
       if (carouselCard) {
-        carouselCard.addEventListener('mouseenter', stopCarousel);
-        carouselCard.addEventListener('mouseleave', startCarousel);
+        carouselCard.addEventListener('mouseenter', () => {
+          stopCarousel();
+          const current = RELEASES[state.carouselIndex];
+          if (current) audioEngine.scheduleHoverPlay(current.id, 260);
+        });
+        carouselCard.addEventListener('mouseleave', () => {
+          const current = RELEASES[state.carouselIndex];
+          if (current) audioEngine.handleHoverLeave(current.id);
+          startCarousel();
+        });
         carouselCard.addEventListener('focusin', stopCarousel);
         carouselCard.addEventListener('focusout', startCarousel);
       }
 
       // Hero triggers
+      document.getElementById('heroPreviewBtn').addEventListener('click', () => {
+        audioEngine.playRelease('summer-circle', { trigger: 'click', forceNew: true });
+      });
       document.getElementById('heroInspectBtn').addEventListener('click', () => openReleaseModal('summer-circle'));
       document.getElementById('heroArtworkBtn').addEventListener('click', () => {
         const current = RELEASES[state.carouselIndex];
-        if (current) jumpToCatalogListing(current.id);
+        if (current) {
+          audioEngine.playRelease(current.id, { trigger: 'click', forceNew: true });
+          jumpToCatalogListing(current.id);
+        }
       });
 
       // Preload all 7 release covers for zero-flicker rapid cycling
