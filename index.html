@@ -459,7 +459,7 @@
       </div>
     </div>
 
-    <div class="mt-2.5 flex items-center gap-2.5">
+    <div id="playerProgressRow" class="mt-2.5 flex items-center gap-2.5">
       <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
         <div id="playerProgressFill" class="h-full w-0 rounded-full bg-accent transition-[width] duration-100"></div>
       </div>
@@ -477,11 +477,10 @@
 
   <script>
     // =========================================================================
-    // THE GROVEYARD — RELEASE & ARTIST CATALOG + GOOGLE DRIVE AUDIO ARCHIVE
-    // Cover filenames match local assets for direct GitHub Pages upload.
-    // Preview audio streams directly from the shared "Groveyard songs" Drive folder.
+    // THE GROVEYARD — RELEASE & ARTIST CATALOG + GITHUB PAGES AUDIO PREVIEWS
+    // Cover and MP3 filenames match the repository assets (auto-checks both
+    // repo root and audio/ subfolder).
     // =========================================================================
-    const DRIVE_FOLDER_ID = '12cYf1oNp0V7mw0mHKPAwQKwbOr2wF2G2';
 
     const RELEASES = [
       {
@@ -498,7 +497,7 @@
         cover: "Summer Circle cover design 8 (1).jpg",
         preview: {
           trackTitle: 'Seance Summer',
-          driveId: '1x7-rJgEzcF7D6J7wCJkrEglZ2oM0432o',
+          file: "Seance Summer remaster 10-20-25.mp3",
           fallbackDuration: 330
         },
         description: 'Recorded in an intimate setting that prioritizes natural resonance, Summer Circle balances improvisational depth with melodic accessibility as a meditation on cyclical time.',
@@ -538,7 +537,7 @@
         cover: "Peaks and Playgrounds (1).webp",
         preview: {
           trackTitle: "What's in the Trunk",
-          driveId: '1rSkf0HEUUswMdBBmf2CdsvgcfWO0J7MI',
+          file: "What's In The Trunk M112025.mp3",
           fallbackDuration: 240
         },
         description: 'A four-track jazz EP by saxophonist and composer Tyler Farr released on The Groveyard featuring Aaron Summerfield, Wilson Luallen, and Alex Tripp.',
@@ -574,7 +573,7 @@
         cover: "nature's dance cover (1).webp",
         preview: {
           trackTitle: 'Two-Faced',
-          driveId: '1Bn7VzlYglJ2eN8XAPIUW-FDux23owHOS',
+          file: "Two-Faced M51924.mp3",
           fallbackDuration: 272
         },
         description: "Tyler Farr's seven-track full-length album on The Groveyard featuring Aaron Summerfield, Brendan O'Donoghue, and Alex Tripp.",
@@ -613,7 +612,7 @@
         cover: "Screenshot 2026-12-15 101100.jpg",
         preview: {
           trackTitle: 'Candy',
-          driveId: '1oKOGt6f-cxJwoXLNE-k4YxQT5Ua8I9KQ',
+          file: "Candy 2nd master 2-14-24.mp3",
           fallbackDuration: 180
         },
         description: 'Vibrant single release from Denver trumpeter, vocalist, and jazz artist Stacey Lee Novik, with guitar and production by Aaron Summerfield.',
@@ -644,7 +643,7 @@
         cover: "Screenshot 2026-12-15 101034.jpg",
         preview: {
           trackTitle: "What Are You Doing New Year's Eve?",
-          driveId: '1PYDVj7LIcOavM0PQ-1J3CZAemYr9-3aW',
+          file: "What Are You Doin 12-18-23 mix tuned.mp3",
           fallbackDuration: 240
         },
         description: "Stacey Lee Novik's wintry jazz rendition of the New Year's Eve classic, with guitar and production by Aaron Summerfield.",
@@ -675,7 +674,7 @@
         cover: "Integrated Counterpoint alt 3.jpg",
         preview: {
           trackTitle: 'Integrated Counterpoint Three',
-          driveId: '1N_r_HSE0UXb27JB3f7YTE-_lVXcUzhFR',
+          file: "IntegratedCounterpoint3master.mp3",
           fallbackDuration: 195
         },
         description: 'A five-movement study in contrapuntal writing, electric guitar texture, and spatial improvisation.',
@@ -709,7 +708,7 @@
         cover: "Baby Blues blue.jpg",
         preview: {
           trackTitle: 'Metro Blues',
-          driveId: '1Eh9GVBC-iVn_Dq8vmNZ_g_RQcfuziEXN',
+          file: "Metro Blues Master 7-26-22.mp3",
           fallbackDuration: 304
         },
         description: 'Six-song album blending blues, folk, and alternative jazz sensibilities, including General Interest Meeting and Sacrificial Dance.',
@@ -862,9 +861,9 @@
     }
 
     // =========================================================================
-    // GOOGLE DRIVE 30-SECOND RANDOM SNIPPET AUDIO ENGINE
-    // Direct HTML5 <audio> streaming from Drive (no CORS WebAudio lock),
-    // guaranteed unique start windows, and smooth cosine fade-in / fade-out.
+    // 30-SECOND RANDOM SNIPPET AUDIO ENGINE (GITHUB PAGES REPO ASSETS)
+    // Automatically checks both repo root and audio/ subfolder, guarantees
+    // unique start windows per release, and applies smooth cosine fades.
     // =========================================================================
     const audioEngine = (() => {
       const CLIP_DURATION = 30;
@@ -922,11 +921,14 @@
         return 0.5 - 0.5 * Math.cos(Math.PI * clamped);
       }
 
-      function getDriveStreamUrls(driveId) {
+      function getTrackUrls(fileName) {
+        if (!fileName) return [];
+        if (fileName.startsWith('http://') || fileName.startsWith('https://') || fileName.startsWith('data:')) {
+          return [fileName];
+        }
         return [
-          `https://drive.usercontent.google.com/download?id=${encodeURIComponent(driveId)}&export=download`,
-          `https://docs.google.com/uc?export=open&id=${encodeURIComponent(driveId)}`,
-          `https://drive.google.com/uc?export=download&id=${encodeURIComponent(driveId)}`
+          resolveAssetSrc(fileName),
+          resolveAssetSrc(`audio/${fileName}`)
         ];
       }
 
@@ -1054,7 +1056,7 @@
 
           if (statusBadge) {
             if (activeStatus === 'loading') {
-              statusBadge.textContent = 'Loading from Google Drive...';
+              statusBadge.textContent = 'Loading 30s Clip...';
             } else if (activeStatus === 'playing') {
               statusBadge.textContent = isPinned ? 'Playing 30s Clip (Locked)' : 'Hover Preview · 30s Clip';
             } else if (activeStatus === 'fading') {
@@ -1062,7 +1064,7 @@
             } else if (activeStatus === 'blocked') {
               statusBadge.textContent = 'Click album to enable audio';
             } else if (activeStatus === 'error') {
-              statusBadge.textContent = 'Drive stream unavailable';
+              statusBadge.textContent = 'Audio file not found';
             }
           }
 
@@ -1130,6 +1132,8 @@
           hoverLabel.textContent = hoverEnabled ? 'Hover Preview: On' : 'Hover Preview: Off';
         }
 
+
+
         lucide.createIcons();
       }
 
@@ -1179,7 +1183,7 @@
       function playRelease(releaseId, options = {}) {
         const { trigger = 'click', forceNew = false } = options;
         const release = RELEASES.find((r) => r.id === releaseId);
-        if (!release || !release.preview || !release.preview.driveId) return;
+        if (!release || !release.preview || !release.preview.file) return;
 
         if (trigger === 'hover') {
           if (!hoverEnabled) return;
@@ -1215,7 +1219,7 @@
         isPinned = trigger === 'click';
         syncUI();
 
-        const urls = getDriveStreamUrls(release.preview.driveId);
+        const urls = getTrackUrls(release.preview.file);
         let urlIdx = 0;
 
         function attemptLoad() {
@@ -1287,7 +1291,7 @@
               activeAudio = null;
               activeStatus = 'error';
               syncUI();
-              showToast(`Could not load "${release.preview.trackTitle}" from Google Drive`);
+              showToast(`Could not load "${release.preview.file}"`);
             }
           }
 
@@ -1881,6 +1885,8 @@
       document.getElementById('hoverAudioToggleBtn').addEventListener('click', () => {
         audioEngine.toggleHoverEnabled();
       });
+
+
 
       // Mobile menu
       const mobileMenuBtn = document.getElementById('mobileMenuBtn');
