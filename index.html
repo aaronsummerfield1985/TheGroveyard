@@ -107,6 +107,10 @@
         <a href="#releases" class="rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">Releases</a>
         <a href="#artists" class="rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">Artists</a>
         <a href="#about" class="rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">About</a>
+        <button id="navMuteBtn" type="button" aria-pressed="false" aria-label="Mute audio" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">
+          <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
+          <span>Mute Audio</span>
+        </button>
         <a href="#contact" class="rounded-full bg-ink px-4 py-1.5 text-card hover:bg-accent transition">Contact</a>
       </nav>
 
@@ -120,6 +124,10 @@
       <a href="#releases" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Releases</a>
       <a href="#artists" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Artists</a>
       <a href="#about" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">About</a>
+      <button id="mobileNavMuteBtn" type="button" aria-pressed="false" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-ink hover:bg-canvas">
+        <i data-lucide="volume-2" class="h-4 w-4"></i>
+        <span>Mute Audio</span>
+      </button>
       <a href="#contact" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-semibold text-accent hover:bg-canvas">Contact</a>
     </div>
   </header>
@@ -647,7 +655,7 @@
         },
         description: 'A five-movement study in contrapuntal writing, electric guitar texture, and spatial improvisation.',
         credits: [
-          'Aaron Summerfield — Guitar / Composition'
+          'Aaron Summerfield — Guitar / Composition / Production'
         ],
         tracks: [
           { title: 'Integrated Counterpoint One', time: '4:55' },
@@ -681,7 +689,7 @@
         },
         description: 'Six-song album blending blues, folk, and alternative jazz sensibilities, including General Interest Meeting and Sacrificial Dance.',
         credits: [
-          'Aaron Summerfield — Guitar / Composition'
+          'Aaron Summerfield — Guitar / Composition / Production'
         ],
         tracks: [
           { title: 'Baby Blues', time: '4:37' },
@@ -854,6 +862,7 @@
       let clipStartSec = 0;
       let clipDurationSec = CLIP_DURATION;
       let lastStartedAt = 0;
+      let hoveredReleaseId = null;
       let lastAutoplayToastAt = 0;
       let snippetHistory = {};
 
@@ -1031,6 +1040,25 @@
 
         if (floatingLabel) {
           floatingLabel.textContent = muted ? 'Muted' : 'Mute';
+        }
+
+        const navMuteBtn = document.getElementById('navMuteBtn');
+        if (navMuteBtn) {
+          navMuteBtn.setAttribute('aria-pressed', String(muted));
+          navMuteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
+          navMuteBtn.className = muted
+            ? 'inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3.5 py-1.5 text-accent font-semibold hover:bg-accent/25 transition'
+            : 'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition';
+          navMuteBtn.innerHTML = `<i data-lucide="${muted ? 'volume-x' : 'volume-2'}" class="h-3.5 w-3.5"></i><span>${muted ? 'Unmute Audio' : 'Mute Audio'}</span>`;
+        }
+
+        const mobileNavMuteBtn = document.getElementById('mobileNavMuteBtn');
+        if (mobileNavMuteBtn) {
+          mobileNavMuteBtn.setAttribute('aria-pressed', String(muted));
+          mobileNavMuteBtn.className = muted
+            ? 'flex w-full items-center gap-2 rounded-lg bg-accent/15 px-3 py-2 text-left text-sm font-semibold text-accent hover:bg-accent/25'
+            : 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-ink hover:bg-canvas';
+          mobileNavMuteBtn.innerHTML = `<i data-lucide="${muted ? 'volume-x' : 'volume-2'}" class="h-4 w-4"></i><span>${muted ? 'Unmute Audio' : 'Mute Audio'}</span>`;
         }
 
         // Sync active album card highlights and badges
@@ -1250,7 +1278,8 @@
       }
 
       function scheduleHoverPlay(releaseId, delayMs = HOVER_DEBOUNCE_MS) {
-        if (!hoverEnabled) return;
+        hoveredReleaseId = releaseId;
+        if (!hoverEnabled || muted) return;
         clearHoverTimer();
         hoverTimer = setTimeout(() => {
           hoverTimer = null;
@@ -1259,9 +1288,16 @@
       }
 
       function handleHoverLeave(releaseId) {
+        if (hoveredReleaseId === releaseId) hoveredReleaseId = null;
         clearHoverTimer();
         if (activeReleaseId === releaseId && !isPinned && (activeStatus === 'playing' || activeStatus === 'loading')) {
           stop(true);
+        }
+      }
+
+      function unlockOnGesture() {
+        if (activeStatus === 'blocked' && hoveredReleaseId && hoverEnabled && !muted) {
+          playRelease(hoveredReleaseId, { trigger: 'hover', forceNew: true });
         }
       }
 
@@ -1320,6 +1356,7 @@
         playRelease,
         scheduleHoverPlay,
         handleHoverLeave,
+        unlockOnGesture,
         stop,
         toggleMute,
         toggleHoverEnabled,
@@ -1765,9 +1802,22 @@
       renderAll();
       renderArtists();
 
-      // Floating audio mute button
+      // Floating and top-menu audio mute buttons
       document.getElementById('floatingAudioBtn').addEventListener('click', () => {
         audioEngine.toggleMute();
+      });
+      document.getElementById('navMuteBtn').addEventListener('click', () => {
+        audioEngine.toggleMute();
+      });
+      document.getElementById('mobileNavMuteBtn').addEventListener('click', () => {
+        audioEngine.toggleMute();
+      });
+
+      // Automatically unlock hover audio on first page interaction if browser blocked initial autoplay
+      ['pointerdown', 'keydown'].forEach((evtName) => {
+        document.addEventListener(evtName, () => {
+          audioEngine.unlockOnGesture();
+        }, { passive: true });
       });
 
 
