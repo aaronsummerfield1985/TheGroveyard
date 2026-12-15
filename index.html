@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Groveyard — Independent Music Label | Denver, CO</title>
+  <meta name="description" content="The Groveyard is a Denver-based independent music label featuring releases from Aaron Summerfield, Tyler Farr, and Stacey Lee Novik." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
+          },
+          colors: {
+            canvas: '#E3E5E8',
+            card: '#F2F3F5',
+            cardhover: '#F8F9FA',
+            line: '#CFD3DA',
+            ink: '#121417',
+            muted: '#555B66',
+            accent: '#C84B31',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #E3E5E8;
+      color: #121417;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(18, 20, 23, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 20, 23, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .album-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .album-card:hover {
+      transform: translateY(-3px);
+      border-color: #121417;
+      background-color: #F8F9FA;
+      box-shadow: 0 18px 36px -18px rgba(18, 20, 23, 0.22);
+    }
+    .cover-wrap img {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .album-card:hover .cover-wrap img {
+      transform: scale(1.035);
+    }
+    .modal-backdrop {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink antialiased selection:bg-ink selection:text-card">
+
+  <!-- Contemporary Floating Header -->
+  <header class="sticky top-0 z-40 border-b border-line bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-card transition group-hover:bg-accent">
+          <i data-lucide="disc-3" class="h-4 w-4"></i>
+        </span>
+        <div class="flex items-baseline gap-2">
+          <span class="text-sm sm:text-base font-semibold tracking-tight uppercase text-ink">The Groveyard</span>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-muted">/ Northglenn, CO</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 rounded-full border border-line bg-card/90 p-1 text-xs font-medium text-muted">
+        <a href="#releases" class="rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">Releases</a>
+        <a href="#artists" class="rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">Artists</a>
+        <a href="#about" class="rounded-full px-3.5 py-1.5 hover:bg-canvas hover:text-ink transition">About</a>
+        <a href="#contact" class="rounded-full bg-ink px-4 py-1.5 text-card hover:bg-accent transition">Contact</a>
+      </nav>
+
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center rounded-lg border border-line bg-card p-2 text-ink hover:border-ink transition">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-line bg-card px-4 py-3 space-y-1">
+      <a href="#releases" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Releases</a>
+      <a href="#artists" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">Artists</a>
+      <a href="#about" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-canvas">About</a>
+      <a href="#contact" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-semibold text-accent hover:bg-canvas">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Contemporary Asymmetric Bento Hero -->
+    <section class="grid-bg border-b border-line">
+      <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+
+          <!-- Left Main Editorial Tile -->
+          <div class="lg:col-span-8 flex flex-col justify-between rounded-3xl border border-line bg-card p-6 sm:p-10">
+            <div class="space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-ink">
+                  <span class="h-2 w-2 rounded-full bg-accent"></span>
+                  Independent Label &middot; Est. 2022
+                </span>
+                <span class="font-mono text-xs text-muted">CAT. GRV-001 — 007</span>
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] text-ink leading-[1.02]">
+                The Groveyard.
+                <span class="block text-muted font-medium mt-1">Modern jazz &amp; independent releases.</span>
+              </h1>
+
+              <p class="max-w-xl text-sm sm:text-base text-muted leading-relaxed">
+                A Denver-based recording imprint and musical collective presenting albums, EPs, and singles by Aaron Summerfield, Tyler Farr, and Stacey Lee Novik.
+              </p>
+            </div>
+
+            <!-- Featured Streaming Strip -->
+            <div class="mt-8 pt-6 border-t border-line space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-widest text-accent">Now Featured &middot; Jul 2026</p>
+                  <p class="text-lg sm:text-xl font-semibold tracking-tight text-ink">Summer Circle <span class="font-normal text-muted">— Aaron Summerfield</span></p>
+                </div>
+                <span class="rounded-full border border-line bg-canvas px-3 py-1 font-mono text-xs text-muted">6 Tracks &middot; 32 Min</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="https://music.apple.com/us/artist/aaron-summerfield/1470816887" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs sm:text-sm font-medium text-card hover:bg-accent transition">
+                  <i data-lucide="music" class="h-4 w-4"></i>
+                  Apple Music
+                </a>
+                <a href="https://music.youtube.com/browse/MPREb_x6RjYNbiEmV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 text-xs sm:text-sm font-medium text-ink hover:border-ink transition">
+                  <i data-lucide="play-circle" class="h-4 w-4"></i>
+                  YouTube Music
+                </a>
+                <a href="https://open.spotify.com/search/Aaron%20Summerfield%20Summer%20Circle" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 text-xs sm:text-sm font-medium text-ink hover:border-ink transition">
+                  <i data-lucide="radio" class="h-4 w-4"></i>
+                  Spotify
+                </a>
+                <button id="heroInspectBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2.5 text-xs sm:text-sm font-medium text-ink hover:bg-canvas transition">
+                  <i data-lucide="list-music" class="h-4 w-4 text-accent"></i>
+                  Tracklist
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Bento Column: Compact Rapid Release Carousel -->
+          <div class="lg:col-span-4 flex flex-col justify-center">
+            <div id="heroCarouselCard" class="rounded-3xl border border-line bg-card p-4 transition hover:border-ink">
+              <div class="flex items-center justify-between gap-2 mb-3 px-0.5">
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <span id="carouselStatusDot" class="h-1.5 w-1.5 rounded-full bg-accent animate-pulse"></span>
+                  <span id="carouselStatusText">Catalog Reel &middot; 1/7</span>
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Hover to pause</span>
+              </div>
+
+              <button id="heroArtworkBtn" type="button" class="group relative mx-auto block w-full max-w-[240px] sm:max-w-[260px] overflow-hidden rounded-2xl border border-line bg-canvas text-left focus:outline-none focus:ring-2 focus:ring-ink">
+                <img
+                  id="heroCoverImg"
+                  src="Summer Circle cover design 8 (1).jpg"
+                  alt="Summer Circle by Aaron Summerfield album cover"
+                  class="aspect-square w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                />
+                <span class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-medium text-card opacity-95 backdrop-blur-sm transition group-hover:bg-accent">
+                  Go to listing <i data-lucide="arrow-down-right" class="h-3 w-3"></i>
+                </span>
+              </button>
+
+              <div class="mt-3.5 flex items-center justify-between gap-2 px-0.5">
+                <div class="min-w-0">
+                  <p id="heroCarouselMeta" class="font-mono text-[10px] uppercase tracking-wider text-accent">GRV-007 &middot; Album</p>
+                  <p id="heroCarouselTitle" class="text-sm font-semibold text-ink truncate">Summer Circle</p>
+                  <p id="heroCarouselArtist" class="text-xs text-muted truncate">Aaron Summerfield</p>
+                </div>
+                <div id="heroCarouselDots" class="flex items-center gap-1 shrink-0" aria-label="Release reel progress">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog / Releases Section -->
+    <section id="releases" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Discography</p>
+          <h2 class="mt-1 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-ink">Catalog Releases</h2>
+        </div>
+
+        <!-- Search + View Toggle -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 sm:flex-none sm:w-72">
+            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"></i>
+            <input
+              id="catalogSearch"
+              type="text"
+              placeholder="Search release, artist, or track..."
+              class="w-full rounded-full border border-line bg-card py-2.5 pl-10 pr-9 text-sm text-ink placeholder:text-muted/80 focus:border-ink focus:bg-cardhover focus:outline-none transition"
+            />
+            <button id="clearSearchBtn" type="button" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted hover:text-ink">
+              <i data-lucide="x" class="h-3.5 w-3.5"></i>
+            </button>
+          </div>
+
+          <div class="inline-flex items-center rounded-full border border-line bg-card p-1" role="group" aria-label="Catalog layout view">
+            <button id="viewGridBtn" type="button" aria-label="Grid view" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-card transition">
+              <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
+              Grid
+            </button>
+            <button id="viewListBtn" type="button" aria-label="Index list view" class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted hover:text-ink transition">
+              <i data-lucide="list" class="h-3.5 w-3.5"></i>
+              Index
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="mt-7 flex flex-col gap-3 rounded-2xl border border-line bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
+        <div id="artistFilters" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter releases by artist">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:border-l sm:border-line sm:pl-3">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-muted mr-1">Type:</span>
+          <div id="formatFilters" class="flex flex-wrap items-center gap-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Count Row -->
+      <div class="mt-4 flex items-center justify-between text-xs font-mono text-muted px-1">
+        <p id="catalogCount">Showing 7 of 7 releases</p>
+        <button id="resetFiltersBtn" type="button" class="hidden text-accent hover:underline font-sans font-medium">Reset filters</button>
+      </div>
+
+      <!-- Releases Container (Grid or Index List) -->
+      <div id="releasesGrid" class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden mt-8 rounded-3xl border border-line bg-card p-12 text-center">
+        <i data-lucide="disc" class="mx-auto h-9 w-9 text-muted"></i>
+        <p class="mt-3 text-lg font-semibold text-ink">No matching releases found</p>
+        <p class="mt-1 text-sm text-muted">Try clearing your search or switching the artist or format filter.</p>
+        <button id="emptyResetBtn" type="button" class="mt-5 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-card hover:bg-accent transition">
+          Show All Releases
+        </button>
+      </div>
+    </section>
+
+    <!-- Artists Roster Section -->
+    <section id="artists" class="border-t border-line bg-[#DADDE2]">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Roster</p>
+            <h2 class="mt-1 text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-ink">Featured Artists</h2>
+          </div>
+          <p class="text-sm text-muted max-w-md">Bandleaders, improvisers, and educators shaping Denver's modern jazz and instrumental community.</p>
+        </div>
+
+        <div id="artistsGrid" class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Contact Bento Section -->
+    <section id="about" class="border-t border-line">
+      <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <!-- About Bento Card -->
+          <div class="lg:col-span-6 flex flex-col justify-between rounded-3xl border border-line bg-card p-7 sm:p-9">
+            <div class="space-y-4">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">About The Label</p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">Artist-Led Recordings from Denver, Colorado</h2>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                <strong class="text-ink font-semibold">The Groveyard</strong> is an independent music imprint dedicated to modern jazz, acoustic resonance, and collaborative studio work.
+              </p>
+              <p class="text-sm sm:text-base text-muted leading-relaxed">
+                Led by guitarist, composer, and educator Aaron Summerfield alongside frequent collaborators Tyler Farr and Stacey Lee Novik, each release documents expressive ensemble interplay and original writing.
+              </p>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-line flex flex-wrap gap-2.5">
+              <a href="http://aaronsummerfield.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2 text-xs sm:text-sm font-medium text-ink hover:border-ink transition">
+                <i data-lucide="globe" class="h-4 w-4 text-accent"></i>
+                aaronsummerfield.com
+              </a>
+              <a href="https://www.youtube.com/@AaronSummerfieldMusic/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-4 py-2 text-xs sm:text-sm font-medium text-ink hover:border-ink transition">
+                <i data-lucide="youtube" class="h-4 w-4 text-accent"></i>
+                YouTube Channel
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Bento Card -->
+          <div id="contact" class="lg:col-span-6 rounded-3xl border border-line bg-card p-7 sm:p-9">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-accent">Inquiries</p>
+                <h3 class="mt-1 text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">Booking &amp; Press</h3>
+              </div>
+              <span class="flex h-10 w-10 items-center justify-center rounded-2xl border border-line bg-canvas text-ink">
+                <i data-lucide="mail" class="h-5 w-5"></i>
+              </span>
+            </div>
+
+            <p class="mt-2 text-sm text-muted">
+              Email <a href="mailto:info@aaronsummerfield.com" class="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">info@aaronsummerfield.com</a> or draft a message below.
+            </p>
+
+            <form id="contactForm" class="mt-5 space-y-3.5">
+              <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="contactName" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Name</label>
+                  <input id="contactName" type="text" required placeholder="Your name" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-ink focus:bg-cardhover focus:outline-none transition" />
+                </div>
+                <div>
+                  <label for="contactTopic" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Topic</label>
+                  <select id="contactTopic" class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-ink focus:bg-cardhover focus:outline-none transition">
+                    <option value="Booking / Live Show">Booking / Live Show</option>
+                    <option value="Press / Sync Licensing">Press / Sync Licensing</option>
+                    <option value="Studio / Label Inquiry">Studio / Label Inquiry</option>
+                    <option value="General Message">General Message</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="contactMessage" class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5">Message</label>
+                <textarea id="contactMessage" rows="3" required placeholder="Tell us about your event, project, or inquiry..." class="w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:border-ink focus:bg-cardhover focus:outline-none transition"></textarea>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs sm:text-sm font-semibold text-card hover:bg-accent transition">
+                  <i data-lucide="send" class="h-4 w-4"></i>
+                  Prepare Email Inquiry
+                </button>
+                <span id="contactStatus" class="text-xs font-medium text-emerald-700 hidden"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Contemporary Footer -->
+  <footer class="border-t border-line bg-canvas py-7">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8 text-xs text-muted">
+      <div class="flex items-center gap-2 font-mono">
+        <span class="h-2 w-2 rounded-full bg-accent"></span>
+        <span>&copy; 2026 THE GROVEYARD &middot; DENVER, CO</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-medium">
+        <a href="#releases" class="hover:text-ink transition">Catalog</a>
+        <a href="#artists" class="hover:text-ink transition">Artists</a>
+        <a href="mailto:info@aaronsummerfield.com" class="hover:text-ink transition">info@aaronsummerfield.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Release Detail Modal -->
+  <div id="releaseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-ink/50 modal-backdrop p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-line bg-card shadow-2xl">
+      <button id="closeModalBtn" type="button" aria-label="Close release details" class="sticky top-4 float-right mr-4 mt-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-canvas text-ink hover:bg-ink hover:text-card transition">
+        <i data-lucide="x" class="h-4 w-4"></i>
+      </button>
+      <div id="modalContent" class="p-6 sm:p-8">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300">
+    <div class="flex items-center gap-2.5 rounded-full bg-ink px-4 py-2.5 text-xs sm:text-sm font-medium text-card shadow-xl">
+      <i data-lucide="check-circle-2" class="h-4 w-4 text-accent shrink-0"></i>
+      <span id="toastText">Link copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // THE GROVEYARD — RELEASE & ARTIST CATALOG
+    // Asset filenames match the attached files for direct GitHub Pages upload.
+    // =========================================================================
+    const RELEASES = [
+      {
+        id: 'summer-circle',
+        catalogNo: 'GRV-007',
+        title: 'Summer Circle',
+        artist: 'Aaron Summerfield',
+        format: 'Album',
+        year: 2026,
+        releaseDate: 'July 10, 2026',
+        duration: '6 songs · 32 min',
+        imprint: '℗ 2026 The Groveyard',
+        genre: 'Modern Jazz',
+        cover: "Summer Circle cover design 8 (1).jpg",
+        description: 'Recorded in an intimate setting that prioritizes natural resonance, Summer Circle balances improvisational depth with melodic accessibility as a meditation on cyclical time.',
+        credits: [
+          'Aaron Summerfield — Guitar / Composition',
+          'Tyler Farr — Saxophone',
+          'Wilson Luallen — Bass',
+          'Alex Tripp — Drums',
+          'Lannie Shelton — Violin',
+          'Kevin Klemm — Keys'
+        ],
+        tracks: [
+          { title: 'Branch', time: '4:59' },
+          { title: 'Summoning', time: '5:40' },
+          { title: 'Seance and Prayer', time: '4:01' },
+          { title: 'Summer Circle', time: '6:03' },
+          { title: 'Sacrificial Dance', time: '5:52' },
+          { title: 'Seance Summer', time: '5:30' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/artist/aaron-summerfield/1470816887',
+          youtube: 'https://music.youtube.com/browse/MPREb_x6RjYNbiEmV',
+          spotify: 'https://open.spotify.com/search/Aaron%20Summerfield%20Summer%20Circle'
+        }
+      },
+      {
+        id: 'peaks-and-playgrounds',
+        catalogNo: 'GRV-006',
+        title: 'Peaks and Playgrounds',
+        artist: 'Tyler Farr',
+        format: 'EP',
+        year: 2026,
+        releaseDate: 'January 1, 2026',
+        duration: '4 songs',
+        imprint: '℗ 2026 The Groveyard',
+        genre: 'Jazz',
+        cover: "Peaks and Playgrounds (1).webp",
+        description: 'A four-track jazz EP by saxophonist and composer Tyler Farr released on The Groveyard featuring Aaron Summerfield, Wilson Luallen, and Alex Tripp.',
+        credits: [
+          'Tyler Farr — Saxophone / Composition',
+          'Aaron Summerfield — Guitar',
+          'Wilson Luallen — Bass',
+          'Alex Tripp — Drums'
+        ],
+        tracks: [
+          { title: 'Playground', time: '' },
+          { title: 'Connected Summits', time: '' },
+          { title: "What's in the Trunk", time: '' },
+          { title: "A Journey's End", time: '' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/artist/tyler-farr/1751807567',
+          youtube: 'https://m.youtube.com/watch?v=CLSsMH6qdPE',
+          spotify: 'https://open.spotify.com/search/Tyler%20Farr%20Peaks%20and%20Playgrounds'
+        }
+      },
+      {
+        id: 'natures-dance',
+        catalogNo: 'GRV-005',
+        title: "Nature's Dance",
+        artist: 'Tyler Farr',
+        format: 'Album',
+        year: 2024,
+        releaseDate: 'June 21, 2024',
+        duration: '7 songs · 35 min',
+        imprint: '℗ 2024 The Groveyard',
+        genre: 'Jazz',
+        cover: "nature's dance cover (1).webp",
+        description: "Tyler Farr's seven-track full-length album on The Groveyard featuring Aaron Summerfield, Brendan O'Donoghue, and Alex Tripp.",
+        credits: [
+          'Tyler Farr — Saxophone / Composition',
+          'Aaron Summerfield — Guitar',
+          "Brendan O'Donoghue — Bass",
+          'Alex Tripp — Drums'
+        ],
+        tracks: [
+          { title: 'Two-Faced', time: '4:32' },
+          { title: 'Deathblow', time: '5:22' },
+          { title: 'Sjs', time: '4:50' },
+          { title: "Nature's Dance", time: '5:35' },
+          { title: 'Leverage', time: '6:24' },
+          { title: 'Left Behind', time: '4:42' },
+          { title: 'Moonfire', time: '4:04' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/album/natures-dance/1752407005',
+          youtube: 'https://www.youtube.com/watch?v=xlnf5yfgU84',
+          spotify: 'https://open.spotify.com/search/Tyler%20Farr%20Nature%27s%20Dance'
+        }
+      },
+      {
+        id: 'candy',
+        catalogNo: 'GRV-004',
+        title: 'Candy',
+        artist: 'Stacey Lee Novik',
+        format: 'Single',
+        year: 2024,
+        releaseDate: 'February 23, 2024',
+        duration: '1 song',
+        imprint: 'Single Release',
+        genre: 'Jazz / Vocal',
+        cover: "Screenshot 2026-12-15 101100.jpg",
+        description: 'Vibrant single release from Denver trumpeter, vocalist, and jazz artist Stacey Lee Novik, with guitar and production by Aaron Summerfield.',
+        credits: [
+          'Stacey Lee Novik — Vocals / Trumpet',
+          'Aaron Summerfield — Guitar / Production'
+        ],
+        tracks: [
+          { title: 'Candy', time: '' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/song/candy/1733186809',
+          youtube: '',
+          spotify: 'https://open.spotify.com/search/Stacey%20Lee%20Novik%20Candy'
+        }
+      },
+      {
+        id: 'new-years-eve',
+        catalogNo: 'GRV-003',
+        title: "What Are You Doing New Year's Eve?",
+        artist: 'Stacey Lee Novik',
+        format: 'Single',
+        year: 2023,
+        releaseDate: 'Holiday Single',
+        duration: '1 song',
+        imprint: 'Single Release',
+        genre: 'Jazz / Holiday',
+        cover: "Screenshot 2026-12-15 101034.jpg",
+        description: "Stacey Lee Novik's wintry jazz rendition of the New Year's Eve classic, with guitar and production by Aaron Summerfield.",
+        credits: [
+          'Stacey Lee Novik — Vocals / Trumpet',
+          'Aaron Summerfield — Guitar / Production'
+        ],
+        tracks: [
+          { title: "What Are You Doing New Year's Eve?", time: '' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/artist/stacey-lee-novik/1722042009',
+          youtube: 'https://www.youtube.com/playlist?list=OLAK5uy_kU4THc7VNeWGQ06YThsAo4Q--W4eGeoFg',
+          spotify: 'https://open.spotify.com/search/Stacey%20Lee%20Novik%20What%20Are%20You%20Doing%20New%20Year%27s%20Eve'
+        }
+      },
+      {
+        id: 'integrated-counterpoint',
+        catalogNo: 'GRV-002',
+        title: 'Integrated Counterpoint',
+        artist: 'Aaron Summerfield',
+        format: 'EP',
+        year: 2022,
+        releaseDate: 'August 17, 2022',
+        duration: '5 songs · 21 min',
+        imprint: '℗ 2022 The Groveyard',
+        genre: 'Jazz',
+        cover: "Integrated Counterpoint alt 3.jpg",
+        description: 'A five-movement study in contrapuntal writing, electric guitar texture, and spatial improvisation.',
+        credits: [
+          'Aaron Summerfield — Guitar / Composition'
+        ],
+        tracks: [
+          { title: 'Integrated Counterpoint One', time: '4:55' },
+          { title: 'Integrated Counterpoint Two', time: '3:15' },
+          { title: 'Integrated Counterpoint Three', time: '3:15' },
+          { title: 'Integrated Counterpoint Four', time: '5:06' },
+          { title: 'Integrated Counterpoint Five', time: '4:32' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/album/integrated-counterpoint-ep/1640563197',
+          youtube: 'https://www.youtube.com/@AaronSummerfieldMusic/videos',
+          spotify: 'https://open.spotify.com/search/Aaron%20Summerfield%20Integrated%20Counterpoint'
+        }
+      },
+      {
+        id: 'baby-blues',
+        catalogNo: 'GRV-001',
+        title: 'Baby Blues',
+        artist: 'Aaron Summerfield',
+        format: 'Album',
+        year: 2022,
+        releaseDate: 'August 11, 2022',
+        duration: '6 songs · 30 min',
+        imprint: '℗ 2022 The Groveyard',
+        genre: 'Alternative / Blues / Folk',
+        cover: "Baby Blues blue.jpg",
+        description: 'Six-song album blending blues, folk, and alternative jazz sensibilities, including General Interest Meeting and Sacrificial Dance.',
+        credits: [
+          'Aaron Summerfield — Guitar / Composition'
+        ],
+        tracks: [
+          { title: 'Baby Blues', time: '4:37' },
+          { title: 'General Interest Meeting', time: '6:45' },
+          { title: 'Metro Blues', time: '5:04' },
+          { title: 'Tangible Indifference', time: '3:18' },
+          { title: "Davy Jones' Locker", time: '4:42' },
+          { title: 'Sacrificial Dance', time: '5:55' }
+        ],
+        links: {
+          apple: 'https://music.apple.com/us/album/baby-blues/1639452457',
+          youtube: 'https://www.youtube.com/@AaronSummerfieldMusic/videos',
+          spotify: 'https://open.spotify.com/search/Aaron%20Summerfield%20Baby%20Blues'
+        }
+      }
+    ];
+
+    const ARTISTS = [
+      {
+        name: 'Aaron Summerfield',
+        role: 'Guitarist, Composer & Educator',
+        location: 'Denver, CO',
+        bio: 'Founder of The Groveyard. Westword Music Awards and John Lennon Songwriting Finalist with an M.M. in Jazz Performance, teaching music technology and jazz studies at the Community College of Aurora.',
+        avatar: "Summer Circle cover design 8 (1).jpg",
+        appleUrl: 'https://music.apple.com/us/artist/aaron-summerfield/1470816887',
+        websiteUrl: 'http://aaronsummerfield.com/'
+      },
+      {
+        name: 'Tyler Farr',
+        role: 'Saxophonist & Composer',
+        location: 'Denver, CO',
+        bio: "Modern jazz saxophonist and bandleader behind The Groveyard releases Nature's Dance (2024) and Peaks and Playgrounds (2026), and featured saxophonist on Aaron Summerfield's Summer Circle ensemble.",
+        avatar: "nature's dance cover (1).webp",
+        appleUrl: 'https://music.apple.com/us/artist/tyler-farr/1751807567',
+        websiteUrl: ''
+      },
+      {
+        name: 'Stacey Lee Novik',
+        role: 'Trumpeter, Vocalist & Educator',
+        location: 'Denver, CO',
+        bio: "Jazz trumpeter and vocalist holding an M.M. in Jazz Studies from the University of Colorado Boulder, host of Denver's Thursday Jazz Jam at Seven Grand, and artist behind Candy and What Are You Doing New Year's Eve?.",
+        avatar: "Screenshot 2026-12-15 101034.jpg",
+        appleUrl: 'https://music.apple.com/us/artist/stacey-lee-novik/1722042009',
+        websiteUrl: ''
+      }
+    ];
+
+    // =========================================================================
+    // STATE & HELPERS
+    // =========================================================================
+    const state = {
+      artist: 'all',
+      format: 'all',
+      query: '',
+      view: 'grid',
+      activeReleaseId: null,
+      carouselIndex: 0,
+      carouselPaused: false
+    };
+
+    let toastTimer = null;
+    let carouselTimer = null;
+    let highlightTimer = null;
+    const CAROUSEL_INTERVAL_MS = 130;
+
+    function resolveAssetSrc(src) {
+      if (!src) return '';
+      if (src.startsWith('data:') || src.startsWith('http://') || src.startsWith('https://')) {
+        return src;
+      }
+      return encodeURI(src);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy link automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getFilteredReleases() {
+      const q = state.query.trim().toLowerCase();
+      return RELEASES.filter((r) => {
+        if (state.artist !== 'all' && r.artist !== state.artist) return false;
+        if (state.format !== 'all' && r.format !== state.format) return false;
+        if (q) {
+          const inTitle = r.title.toLowerCase().includes(q);
+          const inArtist = r.artist.toLowerCase().includes(q);
+          const inGenre = r.genre.toLowerCase().includes(q);
+          const inTracks = r.tracks.some((t) => t.title.toLowerCase().includes(q));
+          if (!inTitle && !inArtist && !inGenre && !inTracks) return false;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderFilters() {
+      const artistContainer = document.getElementById('artistFilters');
+      const formatContainer = document.getElementById('formatFilters');
+
+      const artistOptions = [
+        { id: 'all', label: 'All Releases', count: RELEASES.length },
+        { id: 'Aaron Summerfield', label: 'Aaron Summerfield', count: RELEASES.filter((r) => r.artist === 'Aaron Summerfield').length },
+        { id: 'Tyler Farr', label: 'Tyler Farr', count: RELEASES.filter((r) => r.artist === 'Tyler Farr').length },
+        { id: 'Stacey Lee Novik', label: 'Stacey Lee Novik', count: RELEASES.filter((r) => r.artist === 'Stacey Lee Novik').length }
+      ];
+
+      artistContainer.innerHTML = artistOptions.map((opt) => {
+        const active = state.artist === opt.id;
+        return `
+          <button
+            type="button"
+            data-artist="${escapeHtml(opt.id)}"
+            class="artist-filter-btn rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium transition ${
+              active
+                ? 'bg-ink text-card'
+                : 'bg-canvas text-muted hover:text-ink'
+            }"
+          >
+            ${escapeHtml(opt.label)} <span class="${active ? 'text-card/70' : 'text-muted/70'} ml-1 font-mono text-[11px]">${opt.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      const formatOptions = ['all', 'Album', 'EP', 'Single'];
+      formatContainer.innerHTML = formatOptions.map((fmt) => {
+        const active = state.format === fmt;
+        const label = fmt === 'all' ? 'All' : fmt + 's';
+        return `
+          <button
+            type="button"
+            data-format="${escapeHtml(fmt)}"
+            class="format-filter-btn rounded-full px-3 py-1 text-xs font-medium transition ${
+              active
+                ? 'bg-ink text-card'
+                : 'text-muted hover:bg-canvas hover:text-ink'
+            }"
+          >
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+
+      artistContainer.querySelectorAll('.artist-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.artist = btn.dataset.artist;
+          renderAll();
+        });
+      });
+
+      formatContainer.querySelectorAll('.format-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.format = btn.dataset.format;
+          renderAll();
+        });
+      });
+
+      // Update view toggle button states
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      if (gridBtn && listBtn) {
+        if (state.view === 'grid') {
+          gridBtn.className = 'inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-card transition';
+          listBtn.className = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted hover:text-ink transition';
+        } else {
+          listBtn.className = 'inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-card transition';
+          gridBtn.className = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-muted hover:text-ink transition';
+        }
+      }
+    }
+
+    function renderReleases() {
+      const grid = document.getElementById('releasesGrid');
+      const countEl = document.getElementById('catalogCount');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const emptyEl = document.getElementById('emptyState');
+      const filtered = getFilteredReleases();
+
+      const hasFilters = state.artist !== 'all' || state.format !== 'all' || state.query.trim() !== '';
+      countEl.textContent = `SHOWING ${filtered.length} OF ${RELEASES.length} RELEASES`;
+      resetBtn.classList.toggle('hidden', !hasFilters);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      if (state.view === 'list') {
+        grid.className = 'mt-5 flex flex-col divide-y divide-line overflow-hidden rounded-3xl border border-line bg-card';
+        grid.innerHTML = filtered.map((r) => `
+          <article id="release-card-${escapeHtml(r.id)}" class="flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between hover:bg-cardhover transition">
+            <div class="flex items-center gap-4 min-w-0">
+              <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn shrink-0 overflow-hidden rounded-xl border border-line bg-canvas">
+                <img src="${escapeHtml(resolveAssetSrc(r.cover))}" alt="${escapeHtml(r.title)} cover" class="h-16 w-16 object-cover" />
+              </button>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted">
+                  <span class="text-accent font-semibold">${escapeHtml(r.catalogNo)}</span>
+                  <span>&middot;</span>
+                  <span>${escapeHtml(r.format)}</span>
+                  <span>&middot;</span>
+                  <span>${escapeHtml(r.year)}</span>
+                </div>
+                <h3 class="mt-0.5 text-base sm:text-lg font-semibold tracking-tight text-ink truncate">
+                  <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn hover:text-accent transition text-left">
+                    ${escapeHtml(r.title)}
+                  </button>
+                </h3>
+                <p class="text-xs sm:text-sm text-muted">${escapeHtml(r.artist)} &middot; ${escapeHtml(r.duration)}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a href="${escapeHtml(r.links.apple)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-card hover:bg-accent transition">
+                <i data-lucide="music" class="h-3.5 w-3.5"></i> Apple
+              </a>
+              ${r.links.youtube ? `
+                <a href="${escapeHtml(r.links.youtube)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-ink transition">
+                  <i data-lucide="play-circle" class="h-3.5 w-3.5"></i> YouTube
+                </a>
+              ` : ''}
+              <a href="${escapeHtml(r.links.spotify)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-ink transition">
+                <i data-lucide="radio" class="h-3.5 w-3.5"></i> Spotify
+              </a>
+              <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn inline-flex items-center gap-1 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted hover:border-ink hover:text-ink transition">
+                <i data-lucide="list-music" class="h-3.5 w-3.5"></i> Info
+              </button>
+            </div>
+          </article>
+        `).join('');
+      } else {
+        grid.className = 'mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3';
+        grid.innerHTML = filtered.map((r) => {
+          const ytBtn = r.links.youtube
+            ? `<a href="${escapeHtml(r.links.youtube)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-2 text-xs font-medium text-ink hover:border-ink transition">
+                 <i data-lucide="play-circle" class="h-3.5 w-3.5"></i> YouTube
+               </a>`
+            : '';
+
+          return `
+            <article id="release-card-${escapeHtml(r.id)}" class="album-card flex flex-col overflow-hidden rounded-3xl border border-line bg-card p-3.5">
+              <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn cover-wrap relative block w-full overflow-hidden rounded-2xl bg-canvas text-left focus:outline-none">
+                <img
+                  src="${escapeHtml(resolveAssetSrc(r.cover))}"
+                  alt="${escapeHtml(r.title)} by ${escapeHtml(r.artist)} cover art"
+                  loading="lazy"
+                  class="aspect-square w-full object-cover"
+                />
+                <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                  <span class="rounded-full bg-card/90 backdrop-blur-sm px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink shadow-sm">${escapeHtml(r.catalogNo)}</span>
+                  <span class="rounded-full bg-ink/85 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-medium text-card">${escapeHtml(r.format)}</span>
+                </div>
+                <span class="absolute bottom-3 right-3 rounded-full bg-card/90 backdrop-blur-sm px-2.5 py-0.5 font-mono text-[11px] text-ink shadow-sm">${escapeHtml(r.year)}</span>
+              </button>
+
+              <div class="flex flex-1 flex-col px-1.5 pt-4 pb-1">
+                <div class="flex-1">
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-accent font-medium">${escapeHtml(r.artist)}</p>
+                  <h3 class="mt-1 text-lg font-semibold tracking-tight text-ink leading-snug">
+                    <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn text-left hover:text-accent transition">
+                      ${escapeHtml(r.title)}
+                    </button>
+                  </h3>
+                  <p class="mt-1 text-xs text-muted">${escapeHtml(r.duration)} &middot; ${escapeHtml(r.genre)}</p>
+                </div>
+
+                <div class="mt-4 pt-3.5 border-t border-line space-y-2">
+                  <div class="grid ${r.links.youtube ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5">
+                    <a href="${escapeHtml(r.links.apple)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-ink px-2.5 py-2 text-xs font-medium text-card hover:bg-accent transition">
+                      <i data-lucide="music" class="h-3.5 w-3.5"></i> Apple
+                    </a>
+                    ${ytBtn}
+                    <a href="${escapeHtml(r.links.spotify)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-line bg-canvas px-2.5 py-2 text-xs font-medium text-ink hover:border-ink transition">
+                      <i data-lucide="radio" class="h-3.5 w-3.5"></i> Spotify
+                    </a>
+                  </div>
+                  <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium text-muted hover:bg-canvas hover:text-ink transition">
+                    <i data-lucide="list-music" class="h-3.5 w-3.5"></i>
+                    Tracklist &amp; Credits
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      grid.querySelectorAll('.open-release-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openReleaseModal(btn.dataset.releaseId);
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderArtists() {
+      const container = document.getElementById('artistsGrid');
+      container.innerHTML = ARTISTS.map((a) => {
+        const count = RELEASES.filter((r) => r.artist === a.name).length;
+        const releaseLabel = count === 1 ? '1 Release' : `${count} Releases`;
+        return `
+          <div class="flex flex-col rounded-3xl border border-line bg-card p-6">
+            <div class="flex items-center gap-4">
+              <img
+                src="${escapeHtml(resolveAssetSrc(a.avatar))}"
+                alt="${escapeHtml(a.name)}"
+                class="h-16 w-16 rounded-2xl object-cover border border-line shrink-0"
+              />
+              <div>
+                <h3 class="text-lg font-bold tracking-tight text-ink">${escapeHtml(a.name)}</h3>
+                <p class="text-xs font-medium text-accent">${escapeHtml(a.role)}</p>
+                <p class="font-mono text-[11px] text-muted mt-0.5">${escapeHtml(a.location)} &middot; ${releaseLabel}</p>
+              </div>
+            </div>
+
+            <p class="mt-4 flex-1 text-sm text-muted leading-relaxed">${escapeHtml(a.bio)}</p>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2 pt-4 border-t border-line">
+              <button
+                type="button"
+                data-filter-artist="${escapeHtml(a.name)}"
+                class="artist-jump-btn inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-card hover:bg-accent transition"
+              >
+                <i data-lucide="disc" class="h-3.5 w-3.5"></i>
+                View Releases
+              </button>
+              <a
+                href="${escapeHtml(a.appleUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-ink transition"
+              >
+                Apple Music <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </a>
+              ${a.websiteUrl ? `
+                <a
+                  href="${escapeHtml(a.websiteUrl)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-xs font-medium text-ink hover:border-ink transition"
+                >
+                  Portfolio <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.artist-jump-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.artist = btn.dataset.filterArtist;
+          state.format = 'all';
+          renderAll();
+          const section = document.getElementById('releases');
+          if (section) section.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      lucide.createIcons();
+    }
+
+    function openReleaseModal(releaseId) {
+      const release = RELEASES.find((r) => r.id === releaseId);
+      if (!release) return;
+      state.activeReleaseId = releaseId;
+
+      const modal = document.getElementById('releaseModal');
+      const content = document.getElementById('modalContent');
+
+      const trackRows = release.tracks.map((t, idx) => `
+        <li class="flex items-center justify-between gap-3 py-2 border-b border-line/70 last:border-0 text-sm">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="font-mono text-xs text-muted w-5 text-right shrink-0">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="font-medium text-ink truncate">${escapeHtml(t.title)}</span>
+          </div>
+          ${t.time ? `<span class="font-mono text-xs text-muted shrink-0">${escapeHtml(t.time)}</span>` : ''}
+        </li>
+      `).join('');
+
+      const creditItems = release.credits.map((c) => `
+        <li class="text-xs sm:text-sm text-muted">${escapeHtml(c)}</li>
+      `).join('');
+
+      content.innerHTML = `
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-12">
+          <div class="sm:col-span-5 space-y-4">
+            <img
+              src="${escapeHtml(resolveAssetSrc(release.cover))}"
+              alt="${escapeHtml(release.title)} cover art"
+              class="aspect-square w-full rounded-2xl object-cover border border-line shadow-sm"
+            />
+            <div class="space-y-2">
+              <a href="${escapeHtml(release.links.apple)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-card hover:bg-accent transition">
+                <i data-lucide="music" class="h-4 w-4"></i> Stream on Apple Music
+              </a>
+              ${release.links.youtube ? `
+                <a href="${escapeHtml(release.links.youtube)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 text-sm font-medium text-ink hover:border-ink transition">
+                  <i data-lucide="play-circle" class="h-4 w-4"></i> Listen on YouTube
+                </a>
+              ` : ''}
+              <a href="${escapeHtml(release.links.spotify)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full border border-line bg-canvas px-4 py-2.5 text-sm font-medium text-ink hover:border-ink transition">
+                <i data-lucide="radio" class="h-4 w-4"></i> Find on Spotify
+              </a>
+              <button id="modalCopyBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-full border border-line px-4 py-2 text-xs font-medium text-muted hover:border-ink hover:text-ink transition">
+                <i data-lucide="link-2" class="h-3.5 w-3.5"></i> Copy Share Link
+              </button>
+            </div>
+          </div>
+
+          <div class="sm:col-span-7 space-y-5">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-accent font-medium">
+                <span>${escapeHtml(release.catalogNo)}</span>
+                <span>&middot;</span>
+                <span>${escapeHtml(release.format)}</span>
+                <span>&middot;</span>
+                <span>${escapeHtml(release.releaseDate)}</span>
+              </div>
+              <h3 id="modalTitle" class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-ink">${escapeHtml(release.title)}</h3>
+              <p class="mt-0.5 text-sm font-medium text-muted">${escapeHtml(release.artist)}</p>
+              <p class="mt-3 text-sm text-muted leading-relaxed">${escapeHtml(release.description)}</p>
+            </div>
+
+            <div>
+              <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent font-semibold mb-2">Tracklist</h4>
+              <ol class="rounded-2xl border border-line bg-canvas px-4 py-1">
+                ${trackRows}
+              </ol>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent font-semibold mb-1.5">Credits</h4>
+                <ul class="space-y-1">${creditItems}</ul>
+              </div>
+              <div>
+                <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-accent font-semibold mb-1.5">Release Details</h4>
+                <p class="text-xs sm:text-sm text-muted">${escapeHtml(release.imprint)}</p>
+                <p class="text-xs sm:text-sm text-muted mt-1">${escapeHtml(release.duration)}</p>
+                <p class="text-xs sm:text-sm text-muted mt-1">Genre: ${escapeHtml(release.genre)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      const copyBtn = document.getElementById('modalCopyBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const shareUrl = `${window.location.href.split('#')[0]}#release-${release.id}`;
+          copyTextToClipboard(shareUrl, `Copied link for "${release.title}"`);
+        });
+      }
+
+      lucide.createIcons();
+    }
+
+    function closeReleaseModal() {
+      const modal = document.getElementById('releaseModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      state.activeReleaseId = null;
+    }
+
+    function renderAll() {
+      renderFilters();
+      renderReleases();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroImg = document.getElementById('heroCoverImg');
+      if (heroImg) {
+        heroImg.src = resolveAssetSrc(heroImg.getAttribute('src'));
+      }
+
+      renderAll();
+      renderArtists();
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // View mode toggle
+      document.getElementById('viewGridBtn').addEventListener('click', () => {
+        state.view = 'grid';
+        renderAll();
+      });
+      document.getElementById('viewListBtn').addEventListener('click', () => {
+        state.view = 'list';
+        renderAll();
+      });
+
+      // Rapid Hero Carousel functions
+      function renderCarousel() {
+        const current = RELEASES[state.carouselIndex];
+        if (!current) return;
+        const img = document.getElementById('heroCoverImg');
+        const meta = document.getElementById('heroCarouselMeta');
+        const title = document.getElementById('heroCarouselTitle');
+        const artist = document.getElementById('heroCarouselArtist');
+        const statusText = document.getElementById('carouselStatusText');
+        const statusDot = document.getElementById('carouselStatusDot');
+        const dots = document.getElementById('heroCarouselDots');
+
+        if (img) {
+          img.src = resolveAssetSrc(current.cover);
+          img.alt = `${current.title} by ${current.artist} cover art`;
+        }
+        if (meta) meta.textContent = `${current.catalogNo} · ${current.format}`;
+        if (title) title.textContent = current.title;
+        if (artist) artist.textContent = current.artist;
+        if (statusText) {
+          statusText.textContent = state.carouselPaused
+            ? `Paused · ${state.carouselIndex + 1}/${RELEASES.length}`
+            : `Catalog Reel · ${state.carouselIndex + 1}/${RELEASES.length}`;
+        }
+        if (statusDot) {
+          statusDot.classList.toggle('animate-pulse', !state.carouselPaused);
+        }
+        if (dots) {
+          dots.innerHTML = RELEASES.map((rel, idx) => `
+            <span class="h-1.5 rounded-full transition-all duration-200 ${idx === state.carouselIndex ? 'w-4 bg-accent' : 'w-1.5 bg-line'}"></span>
+          `).join('');
+        }
+      }
+
+      function startCarousel() {
+        if (carouselTimer) clearInterval(carouselTimer);
+        state.carouselPaused = false;
+        renderCarousel();
+        carouselTimer = setInterval(() => {
+          state.carouselIndex = (state.carouselIndex + 1) % RELEASES.length;
+          renderCarousel();
+        }, CAROUSEL_INTERVAL_MS);
+      }
+
+      function stopCarousel() {
+        if (carouselTimer) {
+          clearInterval(carouselTimer);
+          carouselTimer = null;
+        }
+        state.carouselPaused = true;
+        renderCarousel();
+      }
+
+      function jumpToCatalogListing(releaseId) {
+        const visible = getFilteredReleases().some((r) => r.id === releaseId);
+        if (!visible) {
+          state.artist = 'all';
+          state.format = 'all';
+          state.query = '';
+          const searchEl = document.getElementById('catalogSearch');
+          const clearBtn = document.getElementById('clearSearchBtn');
+          if (searchEl) searchEl.value = '';
+          if (clearBtn) clearBtn.classList.add('hidden');
+          renderAll();
+        }
+        const targetCard = document.getElementById(`release-card-${releaseId}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          document.querySelectorAll('.catalog-highlight').forEach((el) => {
+            el.classList.remove('catalog-highlight', 'ring-2', 'ring-accent', 'ring-offset-2', 'ring-offset-canvas');
+          });
+          targetCard.classList.add('catalog-highlight', 'ring-2', 'ring-accent', 'ring-offset-2', 'ring-offset-canvas');
+          if (highlightTimer) clearTimeout(highlightTimer);
+          highlightTimer = setTimeout(() => {
+            targetCard.classList.remove('catalog-highlight', 'ring-2', 'ring-accent', 'ring-offset-2', 'ring-offset-canvas');
+          }, 2200);
+        }
+      }
+
+      const carouselCard = document.getElementById('heroCarouselCard');
+      if (carouselCard) {
+        carouselCard.addEventListener('mouseenter', stopCarousel);
+        carouselCard.addEventListener('mouseleave', startCarousel);
+        carouselCard.addEventListener('focusin', stopCarousel);
+        carouselCard.addEventListener('focusout', startCarousel);
+      }
+
+      // Hero triggers
+      document.getElementById('heroInspectBtn').addEventListener('click', () => openReleaseModal('summer-circle'));
+      document.getElementById('heroArtworkBtn').addEventListener('click', () => {
+        const current = RELEASES[state.carouselIndex];
+        if (current) jumpToCatalogListing(current.id);
+      });
+
+      // Preload all 7 release covers for zero-flicker rapid cycling
+      RELEASES.forEach((r) => {
+        const preload = new Image();
+        preload.src = resolveAssetSrc(r.cover);
+      });
+
+      startCarousel();
+
+      // Search input
+      const searchInput = document.getElementById('catalogSearch');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', state.query.length === 0);
+        renderReleases();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderReleases();
+      });
+
+      // Reset buttons
+      const resetAll = () => {
+        state.artist = 'all';
+        state.format = 'all';
+        state.query = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderAll();
+      };
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      // Modal close handlers
+      document.getElementById('closeModalBtn').addEventListener('click', closeReleaseModal);
+      document.getElementById('releaseModal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeReleaseModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.activeReleaseId) {
+          closeReleaseModal();
+        }
+      });
+
+      // Contact form
+      const contactForm = document.getElementById('contactForm');
+      const contactStatus = document.getElementById('contactStatus');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('contactName').value.trim();
+        const topic = document.getElementById('contactTopic').value;
+        const message = document.getElementById('contactMessage').value.trim();
+        if (!name || !message) return;
+
+        const subject = encodeURIComponent(`[The Groveyard] ${topic} — ${name}`);
+        const body = encodeURIComponent(`From: ${name}\nTopic: ${topic}\n\n${message}`);
+        window.open(`mailto:info@aaronsummerfield.com?subject=${subject}&body=${body}`, '_blank', 'noopener');
+
+        contactStatus.textContent = 'Email draft prepared for info@aaronsummerfield.com';
+        contactStatus.classList.remove('hidden');
+        showToast('Inquiry prepared — check your email app');
+        contactForm.reset();
+      });
+
+      // Deep-link hash support (#release-<id>)
+      if (window.location.hash && window.location.hash.startsWith('#release-')) {
+        const targetId = window.location.hash.replace('#release-', '');
+        if (RELEASES.some((r) => r.id === targetId)) {
+          openReleaseModal(targetId);
+        }
+      }
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
