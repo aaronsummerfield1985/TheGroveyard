@@ -1004,7 +1004,7 @@
         const floatingLabel = document.getElementById('floatingAudioLabel');
 
         const release = RELEASES.find((r) => r.id === activeReleaseId);
-        const isVisible = Boolean(release) && (activeStatus === 'playing' || activeStatus === 'fading');
+        const isVisible = Boolean(release) && isPinned && (activeStatus === 'playing' || activeStatus === 'fading');
 
         if (floatingBtn) {
           floatingBtn.classList.toggle('hidden', !isVisible);
