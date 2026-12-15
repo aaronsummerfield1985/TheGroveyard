@@ -162,10 +162,6 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <button id="heroPreviewBtn" type="button" class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs sm:text-sm font-medium text-card hover:bg-ink transition">
-                  <i data-lucide="volume-2" class="h-4 w-4"></i>
-                  Preview 30s Clip
-                </button>
                 <a href="https://music.apple.com/us/artist/aaron-summerfield/1470816887" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs sm:text-sm font-medium text-card hover:bg-accent transition">
                   <i data-lucide="music" class="h-4 w-4"></i>
                   Apple Music
@@ -236,9 +232,9 @@
           <p class="mt-1.5 text-xs sm:text-sm text-muted">Hover or click any album to hear a fresh 30-second random snippet directly from the master archive.</p>
         </div>
 
-        <!-- Search + Hover Audio Toggle + View Toggle -->
+        <!-- Search + View Toggle -->
         <div class="flex flex-wrap items-center gap-3">
-          <div class="relative flex-1 sm:flex-none sm:w-64">
+          <div class="relative flex-1 sm:flex-none sm:w-72">
             <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"></i>
             <input
               id="catalogSearch"
@@ -250,11 +246,6 @@
               <i data-lucide="x" class="h-3.5 w-3.5"></i>
             </button>
           </div>
-
-          <button id="hoverAudioToggleBtn" type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3.5 py-2 text-xs font-medium text-ink hover:border-ink transition">
-            <span id="hoverAudioDot" class="h-2 w-2 rounded-full bg-accent"></span>
-            <span id="hoverAudioLabel">Hover Preview: On</span>
-          </button>
 
           <div class="inline-flex items-center rounded-full border border-line bg-card p-1" role="group" aria-label="Catalog layout view">
             <button id="viewGridBtn" type="button" aria-label="Grid view" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-card transition">
@@ -425,47 +416,24 @@
     </div>
   </div>
 
-  <!-- Floating Audio Snippet Preview Player -->
-  <aside id="audioPreviewBar" class="hidden fixed bottom-4 left-4 right-4 sm:right-auto sm:w-[360px] z-40 rounded-2xl border border-line bg-ink/95 text-card shadow-2xl backdrop-blur-md p-3.5 transition-all duration-300" aria-live="polite">
-    <div class="flex items-center gap-3">
-      <div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/10">
-        <img id="playerCoverImg" src="" alt="" class="h-full w-full object-cover" />
-        <span id="playerEqOverlay" class="hidden absolute inset-0 flex items-center justify-center gap-0.5 bg-ink/55 text-accent">
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-          <span class="eq-bar"></span>
-        </span>
-      </div>
-
-      <div class="min-w-0 flex-1">
-        <div class="flex items-center justify-between gap-2">
-          <p id="playerStatusBadge" class="font-mono text-[10px] uppercase tracking-wider text-accent truncate">30s Random Clip</p>
-          <span id="playerTimeWindow" class="font-mono text-[10px] text-card/70 shrink-0">0:00 — 0:30</span>
-        </div>
-        <p id="playerTrackTitle" class="text-xs sm:text-sm font-semibold text-card truncate">Track Title</p>
-        <p id="playerReleaseMeta" class="text-[11px] text-card/70 truncate">Album &middot; Artist</p>
-      </div>
-
-      <div class="flex items-center gap-1 shrink-0">
-        <button id="playerNewClipBtn" type="button" title="Play a different 30s snippet" aria-label="Play a different 30-second snippet" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-card hover:bg-accent transition">
-          <i data-lucide="shuffle" class="h-3.5 w-3.5"></i>
-        </button>
-        <button id="playerMuteBtn" type="button" title="Mute / Unmute" aria-label="Toggle mute" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-card hover:bg-white/20 transition">
-          <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
-        </button>
-        <button id="playerStopBtn" type="button" title="Stop preview" aria-label="Stop audio preview" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-card hover:bg-white/20 transition">
-          <i data-lucide="square" class="h-3 w-3"></i>
-        </button>
-      </div>
-    </div>
-
-    <div id="playerProgressRow" class="mt-2.5 flex items-center gap-2.5">
-      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
-        <div id="playerProgressFill" class="h-full w-0 rounded-full bg-accent transition-[width] duration-100"></div>
-      </div>
-      <span id="playerElapsedText" class="font-mono text-[10px] text-card/75 w-11 text-right shrink-0">0:00/30s</span>
-    </div>
-  </aside>
+  <!-- Floating Audio Mute Button (appears whenever playback starts) -->
+  <button
+    id="floatingAudioBtn"
+    type="button"
+    aria-label="Mute audio playback"
+    aria-pressed="false"
+    class="hidden fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-ink/95 px-4 py-2.5 text-xs sm:text-sm font-medium text-card shadow-2xl backdrop-blur-md hover:bg-accent transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-canvas"
+  >
+    <span id="floatingAudioEq" class="inline-flex items-end gap-0.5 text-accent">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </span>
+    <span id="floatingAudioIcon" class="inline-flex items-center">
+      <i data-lucide="volume-2" class="h-4 w-4"></i>
+    </span>
+    <span id="floatingAudioLabel">Mute</span>
+  </button>
 
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 opacity-0 transition-all duration-300">
@@ -885,6 +853,7 @@
       let hoverTimer = null;
       let clipStartSec = 0;
       let clipDurationSec = CLIP_DURATION;
+      let lastStartedAt = 0;
       let lastAutoplayToastAt = 0;
       let snippetHistory = {};
 
@@ -1029,61 +998,39 @@
       }
 
       function syncUI() {
-        const bar = document.getElementById('audioPreviewBar');
-        const coverImg = document.getElementById('playerCoverImg');
-        const eqOverlay = document.getElementById('playerEqOverlay');
-        const statusBadge = document.getElementById('playerStatusBadge');
-        const timeWindow = document.getElementById('playerTimeWindow');
-        const trackTitle = document.getElementById('playerTrackTitle');
-        const releaseMeta = document.getElementById('playerReleaseMeta');
-        const progressFill = document.getElementById('playerProgressFill');
-        const elapsedText = document.getElementById('playerElapsedText');
-        const muteBtn = document.getElementById('playerMuteBtn');
+        const floatingBtn = document.getElementById('floatingAudioBtn');
+        const floatingEq = document.getElementById('floatingAudioEq');
+        const floatingIcon = document.getElementById('floatingAudioIcon');
+        const floatingLabel = document.getElementById('floatingAudioLabel');
 
         const release = RELEASES.find((r) => r.id === activeReleaseId);
+        const isVisible = Boolean(release) && (activeStatus === 'playing' || activeStatus === 'fading');
 
-        if (!release || activeStatus === 'idle') {
-          if (bar) bar.classList.add('hidden');
-        } else if (bar) {
-          bar.classList.remove('hidden');
-          if (coverImg) {
-            coverImg.src = resolveAssetSrc(release.cover);
-            coverImg.alt = `${release.title} cover`;
-          }
-          if (trackTitle) trackTitle.textContent = release.preview ? release.preview.trackTitle : release.title;
-          if (releaseMeta) releaseMeta.textContent = `${release.title} · ${release.artist}`;
-          if (eqOverlay) eqOverlay.classList.toggle('hidden', activeStatus !== 'playing');
-
-          if (statusBadge) {
-            if (activeStatus === 'loading') {
-              statusBadge.textContent = 'Loading 30s Clip...';
-            } else if (activeStatus === 'playing') {
-              statusBadge.textContent = isPinned ? 'Playing 30s Clip (Locked)' : 'Hover Preview · 30s Clip';
-            } else if (activeStatus === 'fading') {
-              statusBadge.textContent = 'Fading out...';
-            } else if (activeStatus === 'blocked') {
-              statusBadge.textContent = 'Click album to enable audio';
-            } else if (activeStatus === 'error') {
-              statusBadge.textContent = 'Audio file not found';
-            }
-          }
-
-          if (timeWindow) {
-            if (activeStatus === 'playing' || activeStatus === 'fading') {
-              timeWindow.textContent = `${formatSeconds(clipStartSec)} — ${formatSeconds(clipStartSec + clipDurationSec)}`;
-            } else {
-              timeWindow.textContent = '30s Random';
-            }
-          }
-
-          if (activeStatus !== 'playing' && activeStatus !== 'fading') {
-            if (progressFill) progressFill.style.width = '0%';
-            if (elapsedText) elapsedText.textContent = '0:00/30s';
+        if (floatingBtn) {
+          floatingBtn.classList.toggle('hidden', !isVisible);
+          floatingBtn.classList.toggle('inline-flex', isVisible);
+          floatingBtn.setAttribute('aria-pressed', String(muted));
+          floatingBtn.setAttribute('aria-label', muted ? 'Unmute audio playback' : 'Mute audio playback');
+          if (release) {
+            const trackName = release.preview ? release.preview.trackTitle : release.title;
+            floatingBtn.title = muted
+              ? `Unmute — ${trackName} (${release.title})`
+              : `Mute — ${trackName} (${release.title})`;
           }
         }
 
-        if (muteBtn) {
-          muteBtn.innerHTML = `<i data-lucide="${muted ? 'volume-x' : 'volume-2'}" class="h-3.5 w-3.5"></i>`;
+        if (floatingEq) {
+          const showEq = activeStatus === 'playing' && !muted;
+          floatingEq.classList.toggle('hidden', !showEq);
+          floatingEq.classList.toggle('inline-flex', showEq);
+        }
+
+        if (floatingIcon) {
+          floatingIcon.innerHTML = `<i data-lucide="${muted ? 'volume-x' : 'volume-2'}" class="h-4 w-4"></i>`;
+        }
+
+        if (floatingLabel) {
+          floatingLabel.textContent = muted ? 'Muted' : 'Mute';
         }
 
         // Sync active album card highlights and badges
@@ -1098,39 +1045,7 @@
             eqBadge.classList.toggle('inline-flex', isThisActive);
           }
 
-          const previewLabel = cardEl.querySelector('.card-preview-label');
-          if (previewLabel) {
-            if (rid === activeReleaseId && activeStatus === 'loading') {
-              previewLabel.textContent = 'Loading...';
-            } else if (rid === activeReleaseId && activeStatus === 'playing') {
-              previewLabel.textContent = 'New 30s Clip';
-            } else {
-              previewLabel.textContent = 'Preview 30s';
-            }
-          }
         });
-
-        // Sync modal preview button if modal is open
-        const modalPreviewBtn = document.getElementById('modalPreviewBtn');
-        if (modalPreviewBtn && state.activeReleaseId) {
-          const isModalPlaying = state.activeReleaseId === activeReleaseId && activeStatus === 'playing';
-          const isModalLoading = state.activeReleaseId === activeReleaseId && activeStatus === 'loading';
-          modalPreviewBtn.innerHTML = isModalLoading
-            ? '<i data-lucide="loader-2" class="h-4 w-4 animate-spin"></i> Loading 30s Clip...'
-            : isModalPlaying
-              ? '<i data-lucide="shuffle" class="h-4 w-4"></i> Play Another 30s Clip'
-              : '<i data-lucide="volume-2" class="h-4 w-4"></i> Play Random 30s Clip';
-        }
-
-        // Sync hover toggle button
-        const hoverToggleBtn = document.getElementById('hoverAudioToggleBtn');
-        const hoverDot = document.getElementById('hoverAudioDot');
-        const hoverLabel = document.getElementById('hoverAudioLabel');
-        if (hoverToggleBtn && hoverDot && hoverLabel) {
-          hoverToggleBtn.setAttribute('aria-pressed', String(hoverEnabled));
-          hoverDot.className = `h-2 w-2 rounded-full ${hoverEnabled ? 'bg-accent' : 'bg-muted/50'}`;
-          hoverLabel.textContent = hoverEnabled ? 'Hover Preview: On' : 'Hover Preview: Off';
-        }
 
 
 
@@ -1139,8 +1054,6 @@
 
       function startPlaybackMonitor(audioEl, token) {
         cancelMonitorLoop();
-        const progressFill = document.getElementById('playerProgressFill');
-        const elapsedText = document.getElementById('playerElapsedText');
 
         function tick() {
           if (token !== playToken || audioEl !== activeAudio) return;
@@ -1170,10 +1083,6 @@
             audioEl.volume = Math.max(0, Math.min(1, effectiveVol * gain));
           } catch (e) {}
 
-          const pct = Math.min(100, (elapsed / clipDurationSec) * 100);
-          if (progressFill) progressFill.style.width = `${pct.toFixed(1)}%`;
-          if (elapsedText) elapsedText.textContent = `${formatSeconds(elapsed)}/${Math.round(clipDurationSec)}s`;
-
           rafId = requestAnimationFrame(tick);
         }
 
@@ -1190,13 +1099,10 @@
           if (activeReleaseId === releaseId && (activeStatus === 'playing' || activeStatus === 'loading')) {
             return;
           }
-          if (isPinned && activeStatus === 'playing') {
-            return;
-          }
         }
 
-        if (trigger === 'click' && !forceNew && activeReleaseId === releaseId && activeStatus === 'playing') {
-          // Promote an active hover preview to pinned without jarring restart
+        if (trigger === 'click' && !forceNew && activeReleaseId === releaseId && !isPinned && (activeStatus === 'playing' || activeStatus === 'loading') && (Date.now() - lastStartedAt < 1100)) {
+          // If the user hovered and immediately clicked the same record, lock the clip instead of restarting mid-fade-in
           isPinned = true;
           syncUI();
           return;
@@ -1217,6 +1123,7 @@
         activeReleaseId = releaseId;
         activeStatus = 'loading';
         isPinned = trigger === 'click';
+        lastStartedAt = Date.now();
         syncUI();
 
         const urls = getTrackUrls(release.preview.file);
@@ -1550,10 +1457,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" data-preview-id="${escapeHtml(r.id)}" class="preview-clip-btn inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-card hover:bg-ink transition">
-                <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
-                <span class="card-preview-label">Preview 30s</span>
-              </button>
               <a href="${escapeHtml(r.links.apple)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-card hover:bg-accent transition">
                 <i data-lucide="music" class="h-3.5 w-3.5"></i> Apple
               </a>
@@ -1625,16 +1528,10 @@
                       <i data-lucide="radio" class="h-3.5 w-3.5"></i> Spotify
                     </a>
                   </div>
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" data-preview-id="${escapeHtml(r.id)}" class="preview-clip-btn flex w-full items-center justify-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 py-1.5 text-xs font-medium text-accent hover:bg-accent hover:text-card transition">
-                      <i data-lucide="volume-2" class="h-3.5 w-3.5"></i>
-                      <span class="card-preview-label">Preview 30s</span>
-                    </button>
-                    <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium text-muted hover:bg-canvas hover:text-ink transition">
-                      <i data-lucide="list-music" class="h-3.5 w-3.5"></i>
-                      Tracklist
-                    </button>
-                  </div>
+                  <button type="button" data-release-id="${escapeHtml(r.id)}" class="open-release-btn flex w-full items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium text-muted hover:bg-canvas hover:text-ink transition">
+                    <i data-lucide="list-music" class="h-3.5 w-3.5"></i>
+                    Tracklist &amp; Credits
+                  </button>
                 </div>
               </div>
             </article>
@@ -1651,12 +1548,9 @@
         cardEl.addEventListener('mouseleave', () => {
           audioEngine.handleHoverLeave(rid);
         });
-      });
-
-      grid.querySelectorAll('.preview-clip-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          audioEngine.playRelease(btn.dataset.previewId, { trigger: 'click', forceNew: true });
+        cardEl.addEventListener('click', (e) => {
+          if (e.target.closest('a') || e.target.closest('.open-release-btn')) return;
+          audioEngine.playRelease(rid, { trigger: 'click', forceNew: true });
         });
       });
 
@@ -1763,15 +1657,14 @@
       content.innerHTML = `
         <div class="grid grid-cols-1 gap-6 sm:grid-cols-12">
           <div class="sm:col-span-5 space-y-4">
-            <img
-              src="${escapeHtml(resolveAssetSrc(release.cover))}"
-              alt="${escapeHtml(release.title)} cover art"
-              class="aspect-square w-full rounded-2xl object-cover border border-line shadow-sm"
-            />
+            <button id="modalCoverAudioBtn" type="button" title="Click for another random 30s clip" class="block w-full overflow-hidden rounded-2xl border border-line shadow-sm focus:outline-none focus:ring-2 focus:ring-accent">
+              <img
+                src="${escapeHtml(resolveAssetSrc(release.cover))}"
+                alt="${escapeHtml(release.title)} cover art"
+                class="aspect-square w-full object-cover transition duration-300 hover:scale-[1.02]"
+              />
+            </button>
             <div class="space-y-2">
-              <button id="modalPreviewBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-card hover:bg-ink transition">
-                <i data-lucide="volume-2" class="h-4 w-4"></i> Play Random 30s Clip
-              </button>
               <a href="${escapeHtml(release.links.apple)}" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-card hover:bg-accent transition">
                 <i data-lucide="music" class="h-4 w-4"></i> Stream on Apple Music
               </a>
@@ -1829,9 +1722,9 @@
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
 
-      const modalPreviewBtn = document.getElementById('modalPreviewBtn');
-      if (modalPreviewBtn) {
-        modalPreviewBtn.addEventListener('click', () => {
+      const modalCoverAudioBtn = document.getElementById('modalCoverAudioBtn');
+      if (modalCoverAudioBtn) {
+        modalCoverAudioBtn.addEventListener('click', () => {
           audioEngine.playRelease(release.id, { trigger: 'click', forceNew: true });
         });
       }
@@ -1872,18 +1765,9 @@
       renderAll();
       renderArtists();
 
-      // Floating audio player controls
-      document.getElementById('playerNewClipBtn').addEventListener('click', () => {
-        audioEngine.playAnotherSnippet();
-      });
-      document.getElementById('playerMuteBtn').addEventListener('click', () => {
+      // Floating audio mute button
+      document.getElementById('floatingAudioBtn').addEventListener('click', () => {
         audioEngine.toggleMute();
-      });
-      document.getElementById('playerStopBtn').addEventListener('click', () => {
-        audioEngine.stop(true);
-      });
-      document.getElementById('hoverAudioToggleBtn').addEventListener('click', () => {
-        audioEngine.toggleHoverEnabled();
       });
 
 
@@ -2004,9 +1888,6 @@
       }
 
       // Hero triggers
-      document.getElementById('heroPreviewBtn').addEventListener('click', () => {
-        audioEngine.playRelease('summer-circle', { trigger: 'click', forceNew: true });
-      });
       document.getElementById('heroInspectBtn').addEventListener('click', () => openReleaseModal('summer-circle'));
       document.getElementById('heroArtworkBtn').addEventListener('click', () => {
         const current = RELEASES[state.carouselIndex];
